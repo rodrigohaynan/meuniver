@@ -24,7 +24,7 @@ function SampleCard({ sample, className = "" }: { sample: Sample; className?: st
   const { colors } = getTheme(sample.theme);
   return (
     <div
-      className={`convite-tipografia w-[13.5rem] rounded-[1.4rem] border p-2.5 shadow-[0_18px_40px_-18px_rgba(43,20,32,.45)] sm:w-[15rem] ${className}`}
+      className={`convite-tipografia w-[12.5rem] rounded-[1.4rem] border p-2.5 shadow-[0_18px_40px_-18px_rgba(43,20,32,.45)] sm:w-[15rem] ${className}`}
       style={{ background: colors.panel, borderColor: colors.border, color: colors.text, ["--giro" as string]: sample.turn }}
       aria-hidden="true"
     >
@@ -55,8 +55,8 @@ export function InvitationFan({ size = "lg" }: { size?: "lg" | "sm" }) {
       role="img"
       aria-label="Exemplos de convites: aniversário infantil, casamento e mêsversário"
     >
-      <SampleCard sample={SAMPLES[0]} className="absolute bottom-6 left-1/2 -translate-x-[88%] origin-bottom-right sm:-translate-x-[97%]" />
-      <SampleCard sample={SAMPLES[2]} className="absolute bottom-6 left-1/2 -translate-x-[12%] origin-bottom-left sm:-translate-x-[3%]" />
+      <SampleCard sample={SAMPLES[0]} className="absolute bottom-6 left-1/2 -translate-x-[88%] origin-bottom-right sm:-translate-x-[104%]" />
+      <SampleCard sample={SAMPLES[2]} className="absolute bottom-6 left-1/2 -translate-x-[12%] origin-bottom-left sm:translate-x-[4%]" />
       <SampleCard sample={SAMPLES[1]} className="relative z-10 mb-0" />
     </div>
   );

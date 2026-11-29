@@ -44,7 +44,7 @@ export default async function HomePage() {
       {/* Abertura: a proposta e um leque de convites reais. */}
       <section className="mx-auto grid max-w-6xl items-center gap-4 px-5 pb-14 pt-6 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:pb-20 lg:pt-10">
         <div className="max-w-xl">
-          <h1 className="font-display text-[2.6rem] font-bold leading-[1.04] tracking-[-0.02em] text-tinta sm:text-6xl">
+          <h1 className="font-display text-[2.55rem] leading-[1.1] tracking-[-0.015em] text-tinta sm:text-[3.6rem]">
             Convites que chegam pelo WhatsApp e voltam com as respostas.
           </h1>
           <p className="mt-5 max-w-[34rem] text-lg leading-8 text-tinta-suave">
@@ -103,7 +103,7 @@ export default async function HomePage() {
         {/* Como a mensagem aparece na conversa do convidado. */}
         <figure className="self-center">
           <div className="rounded-[2rem] bg-[#e7ddd3] p-4 shadow-[inset_0_0_0_1px_rgba(43,20,32,.06)]">
-            <div className="ml-auto max-w-[19rem] overflow-hidden rounded-2xl rounded-tr-md bg-[#d9fdd3] text-[13px] leading-5 text-[#111b21] shadow-sm">
+            <div className="ml-auto max-w-[19rem] overflow-hidden rounded-2xl rounded-tr-md bg-[#d9fdd3] font-[system-ui,sans-serif] text-[13px] leading-5 text-[#111b21] shadow-sm">
               <div className="m-1 overflow-hidden rounded-xl bg-white/70">
                 <div className="grid aspect-[1.9/1] place-items-center bg-[#eee6ff] text-4xl" aria-hidden="true">🎉</div>
                 <div className="px-3 py-2">

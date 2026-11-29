@@ -25,8 +25,8 @@ for (const viewport of viewports) {
     const page = await context.newPage();
     const slug = path.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "inicio";
     try {
-      await page.goto(base + path, { waitUntil: "networkidle", timeout: 60000 });
-      await page.waitForTimeout(800);
+      await page.goto(base + path, { waitUntil: "load", timeout: 60000 });
+      await page.waitForTimeout(2500);
       await page.screenshot({ path: `capturas/${viewport.name}-${slug}.png`, fullPage: true });
       console.log("ok", viewport.name, path);
     } catch (error) {

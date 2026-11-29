@@ -14,7 +14,7 @@ export default function LoginPage() {
             <BrandMark compact />
           </Link>
           <div>
-            <h1 className="max-w-md font-display text-[2.6rem] font-bold leading-[1.06] text-tinta">
+            <h1 className="max-w-md font-display text-[2.4rem] leading-[1.12] text-tinta">
               Seu convite pronto para enviar ainda hoje.
             </h1>
             <p className="mt-4 max-w-md text-lg leading-8 text-tinta-suave">

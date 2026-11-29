@@ -31,9 +31,6 @@
   --foreground: var(--color-tinta);
 }
 
-* {
-  box-sizing: border-box;
-}
 
 html {
   scroll-behavior: smooth;
@@ -66,16 +63,36 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
+/*
+ * Resets ficam na camada "base": fora dela, venceriam as classes utilitárias
+ * (ex.: "font: inherit" anulava o font-bold de todos os botões).
+ */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
+/*
+ * Corben tem só os pesos 400 e 700; o 700 fica pesado demais nos títulos da
+ * interface. Fora dos convites, títulos usam o 400 (que já é encorpado).
+ */
+.font-display:not(.convite-tipografia, .convite-tipografia *) {
+  font-weight: 400;
 }
 
 /* Foco visível para navegação por teclado em toda a interface. */
