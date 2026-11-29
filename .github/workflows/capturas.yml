@@ -9,7 +9,7 @@ on:
     branches: [melhorias/redesign]
 
 permissions:
-  contents: read
+  contents: write
   statuses: read
 
 jobs:
@@ -52,8 +52,14 @@ jobs:
           BASE_URL: ${{ steps.alvo.outputs.url }}
         run: cp .github/scripts/capturas.mjs /tmp/pw/ && node /tmp/pw/capturas.mjs
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: capturas
-          path: capturas/
-          retention-days: 7
+      # Publica as imagens numa branch à parte (sem histórico) para revisão.
+      - name: Publicar capturas
+        env:
+          DESTINO: ${{ github.event.pull_request.number && format('capturas/pr-{0}', github.event.pull_request.number) || 'capturas/producao' }}
+        run: |
+          cd capturas
+          git init -q -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Capturas ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "main:$DESTINO"
