@@ -105,7 +105,15 @@ export default async function HomePage() {
           <div className="rounded-[2rem] bg-[#e7ddd3] p-4 shadow-[inset_0_0_0_1px_rgba(43,20,32,.06)]">
             <div className="ml-auto max-w-[19rem] overflow-hidden rounded-2xl rounded-tr-md bg-[#d9fdd3] font-[system-ui,sans-serif] text-[13px] leading-5 text-[#111b21] shadow-sm">
               <div className="m-1 overflow-hidden rounded-xl bg-white/70">
-                <div className="grid aspect-[1.9/1] place-items-center bg-[#eee6ff] text-4xl" aria-hidden="true">🎉</div>
+                <img
+                  src="/exemplos/aniversario.webp"
+                  alt=""
+                  width={608}
+                  height={320}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[1.9/1] w-full bg-[#eee6ff] object-cover"
+                />
                 <div className="px-3 py-2">
                   <p className="font-semibold">Aniversário de Sofia — 6 anos</p>
                   <p className="text-[12px] text-[#54656f]">convidata.com.br</p>
