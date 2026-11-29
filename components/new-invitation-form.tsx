@@ -137,74 +137,74 @@ export function NewInvitationForm({
 
   return (
     <div>
-      <div className="rounded-[1.7rem] border border-[#dfd0c6] bg-white p-5 sm:p-6">
-        <h2 className="font-display text-2xl font-bold text-[#3c2028]">1. Qual é o tipo de evento?</h2>
-        <p className="mt-1 text-sm text-[#806e72]">Selecione a ocasião para personalizar o convite e os campos necessários.</p>
+      <div className="rounded-[1.7rem] border border-linha-forte bg-white p-5 sm:p-6">
+        <h2 className="font-display text-2xl font-bold text-tinta">1. Qual é o tipo de evento?</h2>
+        <p className="mt-1 text-sm text-tinta-suave">Selecione a ocasião para personalizar o convite e os campos necessários.</p>
         <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {EVENT_TYPES.map((item) => (
             <button key={item.key} type="button" onClick={() => {
               setEventType(item.key);
               if (item.key === "monthiversary") setAge((value) => Math.max(1, Math.min(12, value > 12 ? 1 : value)));
             }} aria-pressed={eventType === item.key}
-              className={`flex min-h-20 flex-col items-start justify-center gap-1 rounded-xl border px-3 py-3 text-left transition ${eventType === item.key ? "border-[#8e4056] bg-[#fff8f5] ring-2 ring-[#8e4056]/10" : "border-[#d8c7bd] bg-white hover:border-[#b98d99]"}`}>
+              className={`flex min-h-20 flex-col items-start justify-center gap-1 rounded-xl border px-3 py-3 text-left transition ${eventType === item.key ? "border-vinho-claro bg-papel-claro ring-2 ring-vinho-claro/10" : "border-linha-forte bg-white hover:border-vinho-claro"}`}>
               <span className="text-xl" aria-hidden="true">{item.emoji}</span>
-              <span className="text-sm font-bold text-[#3c2028]">{item.label}</span>
+              <span className="text-sm font-bold text-tinta">{item.label}</span>
             </button>
           ))}
         </div>
         <div className={`mt-5 grid gap-4 ${usesAge ? "sm:grid-cols-[minmax(0,1fr)_160px]" : ""}`}>
           <label>
-            <span className="text-sm font-bold text-[#594147]">{eventMeta.hostLabel}</span>
+            <span className="text-sm font-bold text-tinta-media">{eventMeta.hostLabel}</span>
             <input value={hostName} onChange={(event) => setHostName(event.target.value)} maxLength={80} placeholder={eventMeta.placeholder}
-              className="mt-2 h-12 w-full rounded-xl border border-[#d8c7bd] px-4 outline-none focus:border-[#9e6172] focus:ring-2 focus:ring-[#9e6172]/10" />
+              className="mt-2 h-12 w-full rounded-xl border border-linha-forte px-4 outline-none focus:border-vinho-claro focus:ring-2 focus:ring-vinho-claro/10" />
           </label>
           {usesAge && (
             <label>
-              <span className="text-sm font-bold text-[#594147]">{ageUnit === "months" ? "Meses" : "Idade"}</span>
+              <span className="text-sm font-bold text-tinta-media">{ageUnit === "months" ? "Meses" : "Idade"}</span>
               <input type="number" min={1} max={ageUnit === "months" ? 12 : 120} value={age}
                 onChange={(event) => setAge(Math.max(1, Math.min(ageUnit === "months" ? 12 : 120, Number(event.target.value) || 1)))}
-                className="mt-2 h-12 w-full rounded-xl border border-[#d8c7bd] px-4 outline-none focus:border-[#9e6172]" />
+                className="mt-2 h-12 w-full rounded-xl border border-linha-forte px-4 outline-none focus:border-vinho-claro" />
             </label>
           )}
         </div>
         <label className="mt-4 block">
-          <span className="text-sm font-bold text-[#594147]">Subtítulo do evento <span className="font-normal text-[#806e72]">(opcional)</span></span>
+          <span className="text-sm font-bold text-tinta-media">Subtítulo do evento <span className="font-normal text-tinta-suave">(opcional)</span></span>
           <input value={eventSubtitle} onChange={(event) => setEventSubtitle(event.target.value)} maxLength={160}
             placeholder="Ex.: Uma noite para celebrar com amigos"
-            className="mt-2 h-12 w-full rounded-xl border border-[#d8c7bd] px-4 outline-none focus:border-[#9e6172]" />
+            className="mt-2 h-12 w-full rounded-xl border border-linha-forte px-4 outline-none focus:border-vinho-claro" />
         </label>
       </div>
 
       <div className="mt-6">
-        <h2 className="mb-3 font-display text-2xl font-bold text-[#3c2028]">2. Escolha o visual do convite</h2>
+        <h2 className="mb-3 font-display text-2xl font-bold text-tinta">2. Escolha o visual do convite</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {TEMPLATES.map((template) => (
             <button key={template.key} type="button" onClick={() => setTemplateKey(template.key)} aria-pressed={templateKey === template.key}
-              className={`rounded-[1.4rem] border p-4 text-left transition ${templateKey === template.key ? "border-[#8e4056] bg-[#fff8f5] ring-2 ring-[#8e4056]/10" : "border-[#dfd0c6] bg-white hover:border-[#b98d99]"}`}>
+              className={`rounded-[1.4rem] border p-4 text-left transition ${templateKey === template.key ? "border-vinho-claro bg-papel-claro ring-2 ring-vinho-claro/10" : "border-linha-forte bg-white hover:border-vinho-claro"}`}>
               <span className="text-2xl">{template.emoji}</span>
-              <p className="mt-3 font-display text-lg font-bold text-[#3c2028]">{template.label}</p>
-              <p className="mt-1 text-xs text-[#806e72]">{template.layout === "kids" ? "Layout infantil" : template.layout === "elegant" ? "Layout elegante" : "Layout moderno"}</p>
+              <p className="mt-3 font-display text-lg font-bold text-tinta">{template.label}</p>
+              <p className="mt-1 text-xs text-tinta-suave">{template.layout === "kids" ? "Layout infantil" : template.layout === "elegant" ? "Layout elegante" : "Layout moderno"}</p>
             </button>
           ))}
         </div>
       </div>
 
-      <details className="mt-5 rounded-[1.7rem] border border-[#dfd0c6] bg-white p-5 sm:p-6">
-        <summary className="cursor-pointer font-display text-xl font-bold text-[#3c2028]">Tamanhos e preferências para presentes <span className="font-sans text-sm font-normal text-[#806e72]">(opcional)</span></summary>
-        <p className="mt-2 text-sm leading-6 text-[#806e72]">Preencha somente o que fizer sentido. Essas informações ajudam os convidados a escolher roupas, calçados e outros presentes no tamanho certo.</p>
+      <details className="mt-5 rounded-[1.7rem] border border-linha-forte bg-white p-5 sm:p-6">
+        <summary className="cursor-pointer font-display text-xl font-bold text-tinta">Tamanhos e preferências para presentes <span className="font-sans text-sm font-normal text-tinta-suave">(opcional)</span></summary>
+        <p className="mt-2 text-sm leading-6 text-tinta-suave">Preencha somente o que fizer sentido. Essas informações ajudam os convidados a escolher roupas, calçados e outros presentes no tamanho certo.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {GIFT_FIELDS.map((field) => (
             <label key={field.key}>
-              <span className="text-sm font-bold text-[#594147]">{field.label}</span>
-              <input value={giftForm[field.key]} onChange={(event) => updateGiftField(field.key, event.target.value)} maxLength={120} placeholder={field.placeholder} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none focus:border-[#9e6172]" />
+              <span className="text-sm font-bold text-tinta-media">{field.label}</span>
+              <input value={giftForm[field.key]} onChange={(event) => updateGiftField(field.key, event.target.value)} maxLength={120} placeholder={field.placeholder} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none focus:border-vinho-claro" />
             </label>
           ))}
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <label><span className="text-sm font-bold text-[#594147]">Cores preferidas</span><input value={giftForm.colors} onChange={(event) => updateGiftField("colors", event.target.value)} maxLength={160} placeholder="Ex.: azul, verde, tons neutros" className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none focus:border-[#9e6172]" /></label>
-          <label><span className="text-sm font-bold text-[#594147]">Temas, personagens, hobbies ou interesses</span><input value={giftForm.interests} onChange={(event) => updateGiftField("interests", event.target.value)} maxLength={200} placeholder="Ex.: dinossauros, futebol, desenho..." className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none focus:border-[#9e6172]" /></label>
+          <label><span className="text-sm font-bold text-tinta-media">Cores preferidas</span><input value={giftForm.colors} onChange={(event) => updateGiftField("colors", event.target.value)} maxLength={160} placeholder="Ex.: azul, verde, tons neutros" className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none focus:border-vinho-claro" /></label>
+          <label><span className="text-sm font-bold text-tinta-media">Temas, personagens, hobbies ou interesses</span><input value={giftForm.interests} onChange={(event) => updateGiftField("interests", event.target.value)} maxLength={200} placeholder="Ex.: dinossauros, futebol, desenho..." className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none focus:border-vinho-claro" /></label>
         </div>
-        <label className="mt-4 block"><span className="text-sm font-bold text-[#594147]">Outras observações úteis</span><textarea value={giftForm.notes} onChange={(event) => updateGiftField("notes", event.target.value)} maxLength={400} rows={3} placeholder="Ex.: prefere roupas sem gola, já tem muitos brinquedos de determinado tipo..." className="mt-2 w-full rounded-xl border border-[#d8c7bd] px-3 py-3 outline-none focus:border-[#9e6172]" /></label>
+        <label className="mt-4 block"><span className="text-sm font-bold text-tinta-media">Outras observações úteis</span><textarea value={giftForm.notes} onChange={(event) => updateGiftField("notes", event.target.value)} maxLength={400} rows={3} placeholder="Ex.: prefere roupas sem gola, já tem muitos brinquedos de determinado tipo..." className="mt-2 w-full rounded-xl border border-linha-forte px-3 py-3 outline-none focus:border-vinho-claro" /></label>
       </details>
 
       {billingNotice && (
@@ -216,7 +216,7 @@ export function NewInvitationForm({
 
       {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
 
-      <button type="button" onClick={() => void createInvitation()} disabled={busy || hostName.trim().length < 2} className="mt-5 inline-flex h-12 items-center gap-2 rounded-full bg-[#7d1f37] px-6 font-bold text-white disabled:opacity-50">
+      <button type="button" onClick={() => void createInvitation()} disabled={busy || hostName.trim().length < 2} className="mt-5 inline-flex h-12 items-center gap-2 rounded-full bg-vinho px-6 font-bold text-white disabled:opacity-50">
         {busy ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
         Criar e começar a editar
       </button>

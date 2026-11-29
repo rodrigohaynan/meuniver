@@ -18,21 +18,21 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const displayName = String(user.user_metadata?.full_name ?? "").trim();
 
   return (
-    <main className="min-h-screen bg-[#f8f4f1]">
-      <header className="sticky top-0 z-40 border-b border-[#e6d9d2] bg-[#f8f4f1]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
+    <main className="min-h-screen bg-papel">
+      <header className="sticky top-0 z-40 border-b border-linha bg-white/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
           <Link href="/painel" className="flex items-center">
             <BrandMark compact />
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <span className="hidden max-w-44 truncate text-sm text-[#806e72] lg:block">
+            <span className="hidden max-w-44 truncate text-sm text-tinta-suave lg:block">
               {displayName || user.email}
             </span>
             {adminAccess && (
               <Link
                 href="/admin"
-                className="inline-flex h-10 items-center gap-2 rounded-full bg-[#7d1f37] px-3 text-sm font-bold text-white transition hover:bg-[#68182d] sm:px-4"
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-vinho px-3 text-sm font-bold text-white transition hover:bg-vinho-escuro sm:px-4"
               >
                 <ShieldCheck className="size-4" />
                 <span className="hidden sm:inline">Admin</span>
@@ -40,7 +40,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             )}
             <Link
               href="/painel/minha-conta"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#dccdc5] bg-white px-3 text-sm font-bold text-[#684f55] transition hover:bg-[#fff9f5] sm:px-4"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-linha-forte bg-white px-3 text-sm font-bold text-tinta-media transition hover:bg-papel-claro sm:px-4"
             >
               <UserRound className="size-4" />
               <span className="hidden sm:inline">Minha conta</span>

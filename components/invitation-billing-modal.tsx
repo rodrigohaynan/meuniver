@@ -133,8 +133,8 @@ export function InvitationBillingModal({
 
   return (
     <div className="fixed inset-0 z-[80] overflow-y-auto bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="billing-title">
-      <div className="relative mx-auto mt-10 w-full max-w-md rounded-[1.8rem] bg-white p-6 text-[#351820] shadow-2xl sm:p-7">
-        <button type="button" onClick={onClose} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-[#f7efeb] text-[#806e72]" aria-label="Fechar">
+      <div className="relative mx-auto mt-10 w-full max-w-md rounded-[1.8rem] bg-white p-6 text-tinta shadow-2xl sm:p-7">
+        <button type="button" onClick={onClose} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-rosado text-tinta-suave" aria-label="Fechar">
           <X className="size-4" />
         </button>
 
@@ -142,44 +142,44 @@ export function InvitationBillingModal({
           <div className="text-center">
             <span className="mx-auto grid size-16 place-items-center rounded-full bg-emerald-100 text-emerald-700"><CheckCircle2 className="size-8" /></span>
             <h3 id="billing-title" className="mt-4 font-display text-3xl font-bold">Pagamento confirmado!</h3>
-            <p className="mt-2 text-sm leading-6 text-[#806e72]">Estamos publicando o seu convite.</p>
+            <p className="mt-2 text-sm leading-6 text-tinta-suave">Estamos publicando o seu convite.</p>
           </div>
         ) : !payment ? (
           <form onSubmit={generatePix}>
-            <p className="text-xs font-bold uppercase tracking-[.14em] text-[#9a7438]">Seu convite está pronto</p>
+            <p className="text-xs font-bold uppercase tracking-[.14em] text-ouro">Seu convite está pronto</p>
             <h3 id="billing-title" className="mt-2 font-display text-2xl font-bold">Publique por {formatBRL(amount)}</h3>
-            <p className="mt-2 text-sm leading-6 text-[#806e72]">
+            <p className="mt-2 text-sm leading-6 text-tinta-suave">
               Pagamento único por PIX. Assim que for confirmado, o convite é publicado e o link fica pronto para compartilhar.
             </p>
             <label className="mt-5 block text-sm font-bold">
               CPF de quem vai pagar
-              <input value={cpf} onChange={(event) => setCpf(formatCpf(event.target.value))} required inputMode="numeric" placeholder="000.000.000-00" className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" />
+              <input value={cpf} onChange={(event) => setCpf(formatCpf(event.target.value))} required inputMode="numeric" placeholder="000.000.000-00" className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" />
             </label>
             {error && <p className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-            <button disabled={busy} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#7d1f37] px-5 font-bold text-white disabled:opacity-60">
+            <button disabled={busy} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-vinho px-5 font-bold text-white disabled:opacity-60">
               {busy && <Loader2 className="size-4 animate-spin" />} Gerar PIX de {formatBRL(amount)}
             </button>
           </form>
         ) : (
           <div className="text-center">
             <h3 id="billing-title" className="font-display text-2xl font-bold">Pague o PIX</h3>
-            <p className="mt-2 text-sm leading-6 text-[#806e72]">
+            <p className="mt-2 text-sm leading-6 text-tinta-suave">
               Valor: <strong>{formatBRL(payment.amount)}</strong>. A confirmação aparece aqui automaticamente.
             </p>
             {payment.qrCodeBase64 && (
-              <img src={`data:image/png;base64,${payment.qrCodeBase64}`} alt="QR Code PIX" className="mx-auto mt-5 size-64 max-w-full rounded-2xl border border-[#eaded7] bg-white p-3" />
+              <img src={`data:image/png;base64,${payment.qrCodeBase64}`} alt="QR Code PIX" className="mx-auto mt-5 size-64 max-w-full rounded-2xl border border-linha bg-white p-3" />
             )}
             {payment.qrCode && (
-              <button type="button" onClick={() => void copyCode()} className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-[#d8c7bd] px-5 font-bold text-[#684f55]">
+              <button type="button" onClick={() => void copyCode()} className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-linha-forte px-5 font-bold text-tinta-media">
                 <Clipboard className="size-4" /> {copied ? "Copiado" : "Copiar código PIX"}
               </button>
             )}
             {payment.ticketUrl && (
-              <a href={payment.ticketUrl} target="_blank" rel="noreferrer" className="mx-auto mt-3 block w-fit text-sm font-bold text-[#7d1f37]">
+              <a href={payment.ticketUrl} target="_blank" rel="noreferrer" className="mx-auto mt-3 block w-fit text-sm font-bold text-vinho">
                 Abrir pagamento <ExternalLink className="ml-1 inline size-3.5" />
               </a>
             )}
-            <p className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-[#9a7438]"><Loader2 className="size-3.5 animate-spin" /> Aguardando pagamento…</p>
+            <p className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-ouro"><Loader2 className="size-3.5 animate-spin" /> Aguardando pagamento…</p>
             {error && <p className="mt-4 text-sm text-red-700">{error}</p>}
           </div>
         )}

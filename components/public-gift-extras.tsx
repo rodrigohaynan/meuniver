@@ -259,30 +259,30 @@ export function PublicGiftExtras({
 
       {reservationGift && (
         <div className="fixed inset-0 z-[90] overflow-y-auto bg-black/50 p-4">
-          <form onSubmit={reserveGift} className="relative mx-auto mt-16 w-full max-w-md rounded-[1.7rem] bg-white p-6 text-[#351820] shadow-2xl">
-            <button type="button" onClick={() => setReservationGift(null)} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-[#f7efeb] text-[#806e72]" aria-label="Fechar">
+          <form onSubmit={reserveGift} className="relative mx-auto mt-16 w-full max-w-md rounded-[1.7rem] bg-white p-6 text-tinta shadow-2xl">
+            <button type="button" onClick={() => setReservationGift(null)} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-rosado text-tinta-suave" aria-label="Fechar">
               <X className="size-4" />
             </button>
             <h3 className="pr-10 font-display text-2xl font-bold">Vou dar: {reservationGift.name}</h3>
-            <p className="mt-2 text-sm leading-6 text-[#806e72]">
+            <p className="mt-2 text-sm leading-6 text-tinta-suave">
               {reservationGift.reservation_mode === "multiple"
                 ? "Esta é uma sugestão genérica. Sua escolha será registrada para o organizador, mas ela continuará disponível para outros convidados."
                 : "Seu nome fica visível somente para o responsável pelo convite e este presente ficará indisponível para novas escolhas."}
             </p>
             <label className="mt-5 block text-sm font-bold">
               Seu nome
-              <input value={guestName} onChange={(event) => setGuestName(event.target.value)} required minLength={2} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" />
+              <input value={guestName} onChange={(event) => setGuestName(event.target.value)} required minLength={2} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" />
             </label>
             <label className="mt-4 block text-sm font-bold">
               WhatsApp ou contato (opcional)
-              <input value={guestContact} onChange={(event) => setGuestContact(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" />
+              <input value={guestContact} onChange={(event) => setGuestContact(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" />
             </label>
             {message && <p className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{message}</p>}
             <div className="mt-5 flex gap-2">
-              <button disabled={busy} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#7d1f37] px-5 text-sm font-bold text-white disabled:opacity-60">
+              <button disabled={busy} className="inline-flex h-10 items-center gap-2 rounded-full bg-vinho px-5 text-sm font-bold text-white disabled:opacity-60">
                 {busy && <Loader2 className="size-4 animate-spin" />} Confirmar escolha
               </button>
-              <button type="button" onClick={() => setReservationGift(null)} className="h-10 rounded-full border border-[#d8c7bd] px-4 text-sm font-bold">Cancelar</button>
+              <button type="button" onClick={() => setReservationGift(null)} className="h-10 rounded-full border border-linha-forte px-4 text-sm font-bold">Cancelar</button>
             </div>
           </form>
         </div>

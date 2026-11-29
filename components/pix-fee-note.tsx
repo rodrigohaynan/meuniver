@@ -39,7 +39,7 @@ export function usePixFeeConfig(enabled: boolean) {
 
 /** Resumo exibido abaixo do valor do presente, antes de gerar o PIX. */
 export function PixFeeNote({ amount, config }: { amount: number; config: PixFeeConfig | null }) {
-  const base = "mt-4 rounded-xl bg-[#faf6f3] px-4 py-3 text-xs leading-5 text-[#76666a]";
+  const base = "mt-4 rounded-xl bg-papel px-4 py-3 text-xs leading-5 text-tinta-suave";
   const validAmount = Number.isFinite(amount) && amount >= PIX_GIFT_MIN && amount <= PIX_GIFT_MAX;
 
   if (!config || config.percent <= 0) {
@@ -65,7 +65,7 @@ export function PixFeeNote({ amount, config }: { amount: number; config: PixFeeC
     <div className={base}>
       <div className="flex justify-between gap-3"><span>Presente</span><span>{formatBRL(charge.amount)}</span></div>
       <div className="flex justify-between gap-3"><span>Taxa de serviço Convidata ({percentText})</span><span>{formatBRL(charge.fee)}</span></div>
-      <div className="mt-1 flex justify-between gap-3 border-t border-[#eaded7] pt-1 font-bold text-[#4a3036]"><span>Total do PIX</span><span>{formatBRL(charge.total)}</span></div>
+      <div className="mt-1 flex justify-between gap-3 border-t border-linha pt-1 font-bold text-tinta"><span>Total do PIX</span><span>{formatBRL(charge.total)}</span></div>
       <p className="mt-1">O organizador recebe o valor integral do presente.</p>
     </div>
   );

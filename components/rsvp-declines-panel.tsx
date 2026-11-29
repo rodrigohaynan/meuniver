@@ -125,32 +125,32 @@ export function RsvpDeclinesPanel({
   if (!portalTarget) return null;
 
   return createPortal(
-    <section className="mt-7 border-t border-[#eee4de] pt-7">
+    <section className="mt-7 border-t border-linha pt-7">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f5ece7] text-[#7d1f37]">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-rosado text-vinho">
             <UserX className="size-5" />
           </span>
           <div>
-            <h3 className="font-display text-xl font-bold text-[#351820]">
+            <h3 className="font-display text-xl font-bold text-tinta">
               Ausências informadas
             </h3>
-            <p className="mt-1 text-sm text-[#806e72]">
+            <p className="mt-1 text-sm text-tinta-suave">
               Convidados que usaram a opção “Não poderei comparecer”.
             </p>
           </div>
         </div>
 
-        <span className="rounded-full bg-[#f5ece7] px-3 py-1.5 text-xs font-bold text-[#684f55]">
+        <span className="rounded-full bg-rosado px-3 py-1.5 text-xs font-bold text-tinta-media">
           {declines.length} {declines.length === 1 ? "ausência" : "ausências"}
         </span>
       </div>
 
       {declines.length === 0 ? (
-        <div className="mt-3 rounded-2xl border border-dashed border-[#d8c7bd] bg-white px-5 py-6 text-center">
-          <UserX className="mx-auto size-6 text-[#a58f95]" />
-          <p className="mt-2 font-bold text-[#594147]">Nenhuma ausência informada.</p>
-          <p className="mt-1 text-sm text-[#806e72]">
+        <div className="mt-3 rounded-2xl border border-dashed border-linha-forte bg-white px-5 py-6 text-center">
+          <UserX className="mx-auto size-6 text-tinta-suave" />
+          <p className="mt-2 font-bold text-tinta-media">Nenhuma ausência informada.</p>
+          <p className="mt-1 text-sm text-tinta-suave">
             Quando alguém avisar que não poderá comparecer, o registro aparecerá aqui.
           </p>
         </div>
@@ -159,11 +159,11 @@ export function RsvpDeclinesPanel({
           {declines.map((item) => {
             const waHref = whatsappHref(item.whatsapp);
             return (
-              <article key={item.id} className="rounded-2xl border border-[#e1d3cb] bg-white p-4">
+              <article key={item.id} className="rounded-2xl border border-linha bg-white p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate font-bold text-[#351820]">{item.contact_name}</p>
-                    <p className="mt-1 text-xs text-[#8b777d]">
+                    <p className="truncate font-bold text-tinta">{item.contact_name}</p>
+                    <p className="mt-1 text-xs text-tinta-suave">
                       Informado em {formatDate(item.created_at)}
                     </p>
                   </div>
@@ -177,24 +177,24 @@ export function RsvpDeclinesPanel({
                   </button>
                 </div>
 
-                <div className="mt-3 border-t border-[#f0e7e2] pt-3">
+                <div className="mt-3 border-t border-linha pt-3">
                   {item.whatsapp ? (
                     waHref ? (
                       <a
                         href={waHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-bold text-[#7d1f37]"
+                        className="inline-flex items-center gap-2 text-sm font-bold text-vinho"
                       >
                         <Phone className="size-4" /> {item.whatsapp}
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-2 text-sm text-[#806e72]">
+                      <span className="inline-flex items-center gap-2 text-sm text-tinta-suave">
                         <Phone className="size-4" /> {item.whatsapp}
                       </span>
                     )
                   ) : (
-                    <span className="text-sm text-[#9a858a]">WhatsApp não informado</span>
+                    <span className="text-sm text-tinta-suave">WhatsApp não informado</span>
                   )}
                 </div>
               </article>
@@ -203,7 +203,7 @@ export function RsvpDeclinesPanel({
         </div>
       )}
 
-      {message && <p className="mt-4 text-sm font-bold text-[#7c686d]">{message}</p>}
+      {message && <p className="mt-4 text-sm font-bold text-tinta-suave">{message}</p>}
     </section>,
     portalTarget,
   );

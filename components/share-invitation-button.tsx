@@ -58,7 +58,7 @@ export function ShareInvitationButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1f8f4e] font-bold text-white shadow-sm transition hover:bg-[#187a42] ${sizeClass} ${className}`}
+        className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-folha font-bold text-white shadow-sm transition hover:bg-folha-escura ${sizeClass} ${className}`}
         aria-haspopup="dialog"
       >
         <MessageCircle className={size === "sm" ? "size-3.5" : "size-4"} />
@@ -128,13 +128,13 @@ function ShareDialog({ invitation, onClose }: { invitation: ShareableInvitation;
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[1.8rem] bg-white p-5 text-[#351820] shadow-2xl sm:rounded-[1.8rem] sm:p-6">
+      <div className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[1.8rem] bg-white p-5 text-tinta shadow-2xl sm:rounded-[1.8rem] sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.14em] text-[#1f8f4e]">Compartilhar convite</p>
+            <p className="text-xs font-bold uppercase tracking-[.14em] text-folha">Compartilhar convite</p>
             <h3 id="share-title" className="mt-1 font-display text-2xl font-bold">Enviar no WhatsApp</h3>
           </div>
-          <button type="button" onClick={onClose} className="grid size-9 shrink-0 place-items-center rounded-full bg-[#f7efeb] text-[#806e72]" aria-label="Fechar">
+          <button type="button" onClick={onClose} className="grid size-9 shrink-0 place-items-center rounded-full bg-rosado text-tinta-suave" aria-label="Fechar">
             <X className="size-4" />
           </button>
         </div>
@@ -147,12 +147,12 @@ function ShareDialog({ invitation, onClose }: { invitation: ShareableInvitation;
           value={message}
           onChange={(event) => updateMessage(event.target.value)}
           rows={9}
-          className="mt-2 w-full resize-y rounded-2xl border border-[#d8c7bd] bg-[#fbf8f6] px-4 py-3 text-sm leading-6 outline-none focus:border-[#1f8f4e]"
+          className="mt-2 w-full resize-y rounded-2xl border border-linha-forte bg-papel-claro px-4 py-3 text-sm leading-6 outline-none focus:border-folha"
         />
-        <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-[#806e72]">
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-tinta-suave">
           <span>Use *texto* para negrito no WhatsApp.</span>
           {customized && (
-            <button type="button" onClick={restoreDefault} className="inline-flex items-center gap-1 font-bold text-[#7d1f37]">
+            <button type="button" onClick={restoreDefault} className="inline-flex items-center gap-1 font-bold text-vinho">
               <RotateCcw className="size-3.5" /> Restaurar mensagem padrão
             </button>
           )}
@@ -162,22 +162,22 @@ function ShareDialog({ invitation, onClose }: { invitation: ShareableInvitation;
           href={whatsappShareHref(messageWithLink)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-5 text-base font-bold text-white shadow-sm transition hover:bg-[#187a42]"
+          className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-folha px-5 text-base font-bold text-white shadow-sm transition hover:bg-folha-escura"
         >
           <MessageCircle className="size-5" /> Abrir WhatsApp e escolher contatos
         </a>
 
         <div className={`mt-3 grid gap-2 ${canNativeShare ? "grid-cols-3" : "grid-cols-2"}`}>
-          <button type="button" onClick={() => void copy("message")} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#d8c7bd] px-3 text-sm font-bold text-[#684f55]">
+          <button type="button" onClick={() => void copy("message")} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-linha-forte px-3 text-sm font-bold text-tinta-media">
             {copied === "message" ? <Check className="size-4 text-emerald-700" /> : <Copy className="size-4" />}
             {copied === "message" ? "Copiada" : "Copiar texto"}
           </button>
-          <button type="button" onClick={() => void copy("link")} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#d8c7bd] px-3 text-sm font-bold text-[#684f55]">
+          <button type="button" onClick={() => void copy("link")} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-linha-forte px-3 text-sm font-bold text-tinta-media">
             {copied === "link" ? <Check className="size-4 text-emerald-700" /> : <Link2 className="size-4" />}
             {copied === "link" ? "Copiado" : "Copiar link"}
           </button>
           {canNativeShare && (
-            <button type="button" onClick={() => void nativeShare()} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#d8c7bd] px-3 text-sm font-bold text-[#684f55]">
+            <button type="button" onClick={() => void nativeShare()} className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-linha-forte px-3 text-sm font-bold text-tinta-media">
               <Share2 className="size-4" /> Outros apps
             </button>
           )}

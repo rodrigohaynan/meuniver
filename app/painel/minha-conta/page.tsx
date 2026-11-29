@@ -35,11 +35,11 @@ export default async function MinhaContaPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-7 sm:px-8 sm:py-9">
       <div className="mb-6">
-        <Link href="/painel" className="inline-flex items-center gap-2 text-sm font-bold text-[#765f65]">
+        <Link href="/painel" className="inline-flex items-center gap-2 text-sm font-bold text-tinta-suave">
           <ArrowLeft className="size-4" /> Voltar ao painel
         </Link>
-        <h1 className="mt-3 font-display text-3xl font-bold text-[#351820]">Minha conta</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-[#806e72]">
+        <h1 className="mt-3 font-display text-3xl font-bold text-tinta">Minha conta</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-tinta-suave">
           Consulte e atualize seus dados de organizador, e-mail de acesso e senha.
         </p>
       </div>

@@ -1,8 +1,34 @@
 @import "tailwindcss";
 
+/*
+ * Convidata — sistema visual "papelaria de festa".
+ * Cores e fontes da interface (painel, site, formulários).
+ * Os convites dos convidados usam as cores de cada tema (lib/themes.ts).
+ */
+@theme {
+  --color-vinho: #7a1d36;
+  --color-vinho-escuro: #5e1429;
+  --color-vinho-claro: #9b4a60;
+  --color-rosado: #f3e3e8;
+  --color-tinta: #2b1420;
+  --color-tinta-media: #553e4a;
+  --color-tinta-suave: #6d5864;
+  --color-linha: #e8dee4;
+  --color-linha-forte: #d5c5ce;
+  --color-papel: #f5f0f3;
+  --color-papel-claro: #fbf8fa;
+  --color-champanhe: #e9bc6a;
+  --color-ouro: #85601d;
+  --color-folha: #1f8f4e;
+  --color-folha-escura: #187a42;
+
+  --font-sans: var(--font-onest), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-corben), Georgia, serif;
+}
+
 :root {
-  --background: #fbf8f5;
-  --foreground: #2b1c20;
+  --background: var(--color-papel);
+  --foreground: var(--color-tinta);
 }
 
 * {
@@ -12,6 +38,20 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 body {
@@ -19,12 +59,11 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
-  background:
-    radial-gradient(circle at 8% 5%, rgba(180, 125, 137, 0.10), transparent 24rem),
-    radial-gradient(circle at 93% 0%, rgba(214, 186, 143, 0.12), transparent 26rem),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 button,
@@ -39,6 +78,36 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-.font-display {
-  font-family: Georgia, "Times New Roman", serif;
+/* Foco visível para navegação por teclado em toda a interface. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-vinho);
+  outline-offset: 2px;
+}
+
+/* Convites dos convidados: mantêm a serifa clássica de cada tema. */
+.convite-tipografia {
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+/* Entrada do leque de convites na página inicial (um único momento animado). */
+@keyframes convite-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(28px) rotate(var(--giro, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--giro, 0deg));
+  }
+}
+
+.convite-leque > * {
+  transform: rotate(var(--giro, 0deg));
+  animation: convite-sobe 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.convite-leque > *:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.convite-leque > *:nth-child(3) {
+  animation-delay: 0.24s;
 }
