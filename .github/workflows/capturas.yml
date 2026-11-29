@@ -50,8 +50,7 @@ jobs:
       - name: Capturar
         env:
           BASE_URL: ${{ steps.alvo.outputs.url }}
-          NODE_PATH: /tmp/pw/node_modules
-        run: cp .github/scripts/capturas.mjs /tmp/pw/ && node /tmp/pw/capturas.mjs && mv /tmp/pw/capturas ./capturas
+        run: cp .github/scripts/capturas.mjs /tmp/pw/ && node /tmp/pw/capturas.mjs
 
       - uses: actions/upload-artifact@v4
         with:
