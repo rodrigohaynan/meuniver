@@ -67,44 +67,44 @@ export function AdminFinanceControl({ settings, invitations }: { settings: SiteS
 
   return (
     <div>
-      <form onSubmit={saveSettings} className="rounded-[1.6rem] border border-[#e3d6cf] bg-white p-5 shadow-sm sm:p-6">
+      <form onSubmit={saveSettings} className="rounded-[1.6rem] border border-linha bg-white p-5 shadow-sm sm:p-6">
         <h2 className="font-display text-2xl font-bold">Regras financeiras globais</h2>
-        <p className="mt-2 text-sm leading-6 text-[#806e72]">Estas regras passam a valer para novos convites e para presentes em PIX.</p>
+        <p className="mt-2 text-sm leading-6 text-tinta-suave">Estas regras passam a valer para novos convites e para presentes em PIX.</p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <label className="flex items-start gap-3 rounded-2xl border border-[#e7dcd5] p-4">
-            <input name="invitationChargingEnabled" type="checkbox" defaultChecked={settings.invitation_charging_enabled} className="mt-1 size-4 accent-[#7d1f37]" />
-            <span><strong className="block">Cobrar por novos convites</strong><span className="mt-1 block text-sm leading-5 text-[#806e72]">Quando ativo, novos convites só são publicados após o PIX do organizador (ou isenção). Convites criados antes continuam gratuitos.</span></span>
+          <label className="flex items-start gap-3 rounded-2xl border border-linha p-4">
+            <input name="invitationChargingEnabled" type="checkbox" defaultChecked={settings.invitation_charging_enabled} className="mt-1 size-4 accent-vinho" />
+            <span><strong className="block">Cobrar por novos convites</strong><span className="mt-1 block text-sm leading-5 text-tinta-suave">Quando ativo, novos convites só são publicados após o PIX do organizador (ou isenção). Convites criados antes continuam gratuitos.</span></span>
           </label>
-          <label className="flex items-start gap-3 rounded-2xl border border-[#e7dcd5] p-4">
-            <input name="reminderFeatureEnabled" type="checkbox" defaultChecked={settings.reminder_feature_enabled} className="mt-1 size-4 accent-[#7d1f37]" />
-            <span><strong className="block">Módulo de lembretes WhatsApp</strong><span className="mt-1 block text-sm leading-5 text-[#806e72]">Chave global preparada para a futura integração de envio.</span></span>
+          <label className="flex items-start gap-3 rounded-2xl border border-linha p-4">
+            <input name="reminderFeatureEnabled" type="checkbox" defaultChecked={settings.reminder_feature_enabled} className="mt-1 size-4 accent-vinho" />
+            <span><strong className="block">Módulo de lembretes WhatsApp</strong><span className="mt-1 block text-sm leading-5 text-tinta-suave">Chave global preparada para a futura integração de envio.</span></span>
           </label>
           <AdminField label="Preço por convite (R$)"><input name="invitationPrice" type="number" min="0" step="0.01" defaultValue={settings.invitation_price} className="input-admin" /></AdminField>
           <AdminField label="Convites gratuitos por usuário"><input name="freeInvitesPerUser" type="number" min="0" step="1" defaultValue={settings.free_invites_per_user} className="input-admin" /></AdminField>
           <AdminField label="Taxa da plataforma em presentes PIX (%)"><input name="pixPlatformFeePercent" type="number" min="0" max="100" step="0.01" defaultValue={settings.pix_platform_fee_percent} className="input-admin" /></AdminField>
           <AdminField label="Quem paga a taxa do presente"><select name="pixFeePaidBy" defaultValue={settings.pix_fee_paid_by} className="input-admin"><option value="guest">Convidado (somada ao valor do PIX)</option><option value="organizer">Organizador (descontada do presente)</option></select></AdminField>
         </div>
-        <button disabled={busy === "settings"} className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-[#7d1f37] px-5 font-bold text-white disabled:opacity-50">{busy === "settings" ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} Salvar configurações</button>
+        <button disabled={busy === "settings"} className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-vinho px-5 font-bold text-white disabled:opacity-50">{busy === "settings" ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} Salvar configurações</button>
       </form>
 
-      {message && <p className="mt-4 rounded-xl bg-[#f5ece7] px-4 py-3 text-sm font-bold text-[#684f55]">{message}</p>}
+      {message && <p className="mt-4 rounded-xl bg-rosado px-4 py-3 text-sm font-bold text-tinta-media">{message}</p>}
 
-      <div className="mt-6 rounded-[1.6rem] border border-[#e3d6cf] bg-white p-5 shadow-sm sm:p-6">
+      <div className="mt-6 rounded-[1.6rem] border border-linha bg-white p-5 shadow-sm sm:p-6">
         <h2 className="font-display text-2xl font-bold">Cobrança por convite</h2>
-        <p className="mt-2 text-sm text-[#806e72]">Você pode confirmar manualmente pagamento, conceder isenção, devolver ou reabrir uma pendência.</p>
+        <p className="mt-2 text-sm text-tinta-suave">Você pode confirmar manualmente pagamento, conceder isenção, devolver ou reabrir uma pendência.</p>
         <div className="mt-5 space-y-3">
-          {invitations.length === 0 && <p className="rounded-xl bg-[#faf6f3] px-4 py-4 text-sm text-[#806e72]">Nenhum convite cadastrado.</p>}
+          {invitations.length === 0 && <p className="rounded-xl bg-papel px-4 py-4 text-sm text-tinta-suave">Nenhum convite cadastrado.</p>}
           {invitations.map((invitation) => (
-            <form key={invitation.id} onSubmit={(event) => saveBilling(event, invitation.id)} className="rounded-2xl border border-[#e7dcd5] p-4">
+            <form key={invitation.id} onSubmit={(event) => saveBilling(event, invitation.id)} className="rounded-2xl border border-linha p-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div><p className="font-bold">{invitation.event_title || invitation.host_name || "Convite"}</p><p className="mt-1 text-xs text-[#806e72]">{invitation.owner_email || "Sem e-mail"} • {new Date(invitation.created_at).toLocaleDateString("pt-BR")}</p></div>
-                <span className="rounded-full bg-[#f4ece6] px-3 py-1.5 text-xs font-bold">{invitation.billing_status}</span>
+                <div><p className="font-bold">{invitation.event_title || invitation.host_name || "Convite"}</p><p className="mt-1 text-xs text-tinta-suave">{invitation.owner_email || "Sem e-mail"} • {new Date(invitation.created_at).toLocaleDateString("pt-BR")}</p></div>
+                <span className="rounded-full bg-rosado px-3 py-1.5 text-xs font-bold">{invitation.billing_status}</span>
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-[170px_160px_1fr_auto]">
                 <select name="status" defaultValue={invitation.billing_status} className="input-admin"><option value="free">Gratuito</option><option value="pending">Pendente</option><option value="paid">Pago</option><option value="exempt">Isento</option><option value="refunded">Reembolsado</option></select>
                 <input name="amount" type="number" min="0" step="0.01" defaultValue={invitation.billing_amount} className="input-admin" aria-label="Valor" />
                 <input name="note" defaultValue={invitation.billing_note} placeholder="Observação financeira" className="input-admin" />
-                <button disabled={busy === invitation.id} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#7d1f37] px-4 text-sm font-bold text-white disabled:opacity-50">{busy === invitation.id ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} Salvar</button>
+                <button disabled={busy === invitation.id} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-vinho px-4 text-sm font-bold text-white disabled:opacity-50">{busy === invitation.id ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} Salvar</button>
               </div>
             </form>
           ))}
@@ -117,5 +117,5 @@ export function AdminFinanceControl({ settings, invitations }: { settings: SiteS
 }
 
 function AdminField({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label className="block text-sm font-bold text-[#594147]">{label}<div className="mt-2">{children}</div></label>;
+  return <label className="block text-sm font-bold text-tinta-media">{label}<div className="mt-2">{children}</div></label>;
 }

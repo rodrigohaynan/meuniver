@@ -2,50 +2,39 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { AuthCard } from "@/components/auth-card";
 import { BrandMark } from "@/components/brand-mark";
-import { EventHero } from "@/components/event-hero";
+import { InvitationFan } from "@/components/invitation-fan";
 
 export default function LoginPage() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#f8f4f1]">
-      <div className="mx-auto w-full max-w-[1360px] px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
-        <header className="mb-4 flex items-center lg:mb-5">
-          <Link href="/" className="inline-flex w-fit items-center">
-            <BrandMark />
+    <main className="min-h-screen overflow-x-hidden bg-papel">
+      <div className="mx-auto grid min-h-screen w-full max-w-6xl lg:grid-cols-[1fr_minmax(30rem,36rem)] lg:gap-12">
+        {/* Lado da marca: só no computador, para o formulário vir primeiro no celular. */}
+        <section className="hidden flex-col justify-between px-8 py-8 lg:flex">
+          <Link href="/" className="w-fit" aria-label="Convidata, página inicial">
+            <BrandMark compact />
           </Link>
-        </header>
-
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(520px,600px)] lg:items-start lg:gap-8 xl:gap-9">
-          <section className="hidden lg:block lg:self-start">
-            <div className="overflow-hidden rounded-[1.7rem] border border-[#e0d3cb] bg-white shadow-[0_16px_45px_rgba(74,36,47,.08)]">
-              <div className="relative aspect-[16/8.7] w-full max-h-[330px] overflow-hidden bg-[#f4e8e2]">
-                <EventHero compact />
-              </div>
+          <div>
+            <h1 className="max-w-md font-display text-[2.4rem] leading-[1.12] text-tinta">
+              Seu convite pronto para enviar ainda hoje.
+            </h1>
+            <p className="mt-4 max-w-md text-lg leading-8 text-tinta-suave">
+              Monte, compartilhe pelo WhatsApp e acompanhe as confirmações em um só lugar.
+            </p>
+            <div className="mt-6">
+              <InvitationFan size="sm" />
             </div>
+          </div>
+          <p className="text-sm text-tinta-suave">Grátis para criar e enviar.</p>
+        </section>
 
-            <div className="mt-4 max-w-2xl">
-              <h2 className="font-display text-[34px] font-bold leading-[1.02] text-[#351820] xl:text-[38px]">
-                Convidata: seu momento começa aqui.
-              </h2>
-              <p className="mt-2 max-w-xl text-[15px] leading-6 text-[#756167]">
-                Edite cores, layout, foto, presentes, confirmação de presença e publique tudo em um link fácil de compartilhar.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2 text-xs font-bold text-[#684f55]">
-                <span className="rounded-full bg-white px-3 py-1.5 shadow-sm">🎨 Temas</span>
-                <span className="rounded-full bg-white px-3 py-1.5 shadow-sm">🎁 Presentes</span>
-                <span className="rounded-full bg-white px-3 py-1.5 shadow-sm">👨‍👩‍👧 RSVP</span>
-                <span className="rounded-full bg-white px-3 py-1.5 shadow-sm">📱 Mobile</span>
-              </div>
-            </div>
-          </section>
-
-          <section className="flex w-full justify-center lg:justify-end lg:self-start">
-            <div className="w-full max-w-[600px]">
-              <Suspense fallback={<div className="h-96 rounded-[1.8rem] bg-white/70" />}>
-                <AuthCard />
-              </Suspense>
-            </div>
-          </section>
-        </div>
+        <section className="flex flex-col px-4 py-5 sm:px-6 lg:justify-center lg:py-10">
+          <Link href="/" className="mb-5 w-fit lg:hidden" aria-label="Convidata, página inicial">
+            <BrandMark compact />
+          </Link>
+          <Suspense fallback={<div className="h-96 rounded-[1.8rem] bg-white/70" />}>
+            <AuthCard />
+          </Suspense>
+        </section>
       </div>
     </main>
   );

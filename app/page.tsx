@@ -1,93 +1,169 @@
 import Link from "next/link";
-import { ArrowRight, Gift, Palette, PartyPopper, Smartphone, UsersRound } from "lucide-react";
+import { CheckCheck, Gift, MapPinned, UsersRound, Wallet } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
-import { EventHero } from "@/components/event-hero";
+import { InvitationFan } from "@/components/invitation-fan";
+import { EVENT_TYPES } from "@/lib/event-types";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
+const STEPS = [
+  { title: "Escolha a ocasião", text: "Aniversário, mêsversário, chá de bebê, casamento e outras 14 ocasiões já vêm com título e texto sugeridos." },
+  { title: "Deixe com a sua cara", text: "Foto, cores, layout, local com mapa e lista de presentes. Você vê a prévia enquanto edita." },
+  { title: "Envie pelo WhatsApp", text: "A mensagem sai pronta com data, local e o link. O convite chega com foto na conversa." },
+  { title: "Acompanhe as respostas", text: "Veja quem confirmou, quantos adultos e crianças vêm e quais presentes já foram escolhidos." },
+];
+
+const GUEST_FEATURES = [
+  { icon: UsersRound, title: "Confirmação em segundos", text: "O convidado informa quem vai com ele, separando adultos e crianças, sem criar conta." },
+  { icon: Gift, title: "Presentes sem repetição", text: "Cada sugestão pode ser reservada por uma pessoa só, com link da loja e foto do produto." },
+  { icon: Wallet, title: "Presente em dinheiro por Pix", text: "Quem preferir manda um Pix direto para a conta do organizador." },
+  { icon: MapPinned, title: "Endereço com mapa", text: "Um toque abre o local no aplicativo de mapas do celular." },
+];
+
 export default async function HomePage() {
   const supabase = await createServerSupabaseClient();
   const { data: { user } } = await supabase.auth.getUser();
+  const primaryHref = user ? "/painel" : "/entrar?modo=cadastro";
+  const primaryLabel = user ? "Ir para meus convites" : "Criar meu convite grátis";
+
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f8f4f1]">
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8 sm:py-4">
-        <Link href="/" className="flex items-center">
-          <BrandMark />
+    <main className="min-h-screen overflow-hidden bg-papel">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+        <Link href="/" aria-label="Convidata, página inicial">
+          <BrandMark compact />
         </Link>
-        <Link href={user ? "/painel" : "/entrar"} className="rounded-full border border-[#d8c5b8] bg-white px-5 py-2.5 text-sm font-bold text-[#5a3740] shadow-sm transition hover:border-[#aa7280]">
-          {user ? "Meu painel" : "Entrar"}
+        <Link
+          href={user ? "/painel" : "/entrar"}
+          className="rounded-full px-4 py-2 text-sm font-semibold text-tinta-media transition hover:bg-white hover:text-vinho"
+        >
+          {user ? "Meus convites" : "Entrar"}
         </Link>
       </header>
 
-      <section className="mx-auto grid max-w-7xl items-center gap-7 px-5 pb-10 pt-5 sm:px-8 sm:pb-12 sm:pt-7 lg:grid-cols-[1.05fr_.95fr] lg:gap-10 lg:pb-12 lg:pt-8">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#f4e7e0] px-4 py-2 text-sm font-bold text-[#7d1f37]">
-            <PartyPopper className="size-4" /> Seu momento especial, do seu jeito
-          </div>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.02] tracking-tight text-[#351820] sm:text-5xl lg:text-6xl">
-            Um convite especial para reunir quem importa.
+      {/* Abertura: a proposta e um leque de convites reais. */}
+      <section className="mx-auto grid max-w-6xl items-center gap-4 px-5 pb-14 pt-6 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-10 lg:pb-20 lg:pt-10">
+        <div className="max-w-xl">
+          <h1 className="font-display text-[2.55rem] leading-[1.1] tracking-[-0.015em] text-tinta sm:text-[3.6rem]">
+            Convites que chegam pelo WhatsApp e voltam com as respostas.
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-[#725f63] sm:text-lg">
-            Personalize cores, fotos e mensagens, organize presentes e confirmações de presença. Compartilhe um único link com seus convidados.
+          <p className="mt-5 max-w-[34rem] text-lg leading-8 text-tinta-suave">
+            Monte o convite no celular, envie um link para a família e os amigos e acompanhe quem vem e quais presentes já foram escolhidos.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={user ? "/painel" : "/entrar?modo=cadastro"} className="inline-flex h-11 items-center gap-2 rounded-full bg-[#7d1f37] px-6 font-bold text-white shadow-lg shadow-[#7d1f37]/15 transition hover:bg-[#64172b]">
-              {user ? "Ir para meu painel" : "Criar meu convite"} <ArrowRight className="size-4" />
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link
+              href={primaryHref}
+              className="inline-flex h-12 items-center rounded-full bg-vinho px-7 text-base font-semibold text-white shadow-[0_10px_24px_-10px_rgba(122,29,54,.7)] transition hover:bg-vinho-escuro"
+            >
+              {primaryLabel}
             </Link>
-            <a href="#recursos" className="inline-flex h-11 items-center rounded-full border border-[#d8c5b8] bg-white px-6 font-bold text-[#5a3740]">
-              Ver recursos
+            <a href="#como-funciona" className="text-base font-semibold text-vinho underline decoration-vinho/30 underline-offset-4 hover:decoration-vinho">
+              Ver como funciona
             </a>
           </div>
-          <p className="mt-3 text-sm text-[#8b777c]">Cadastro rápido com e-mail e senha.</p>
+          {!user && <p className="mt-4 text-sm text-tinta-suave">Grátis. Cadastro com e-mail e senha.</p>}
         </div>
 
-        <div className="relative mx-auto w-full max-w-[500px] lg:mx-0 lg:justify-self-end">
-          <div className="absolute -left-8 -top-8 size-36 rounded-full bg-[#efd4db] blur-3xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-[#dfd0c6] bg-white/90 p-3 shadow-[0_24px_65px_rgba(79,39,51,.13)] sm:p-4">
-            <div className="aspect-[4/3] overflow-hidden rounded-[1.55rem] bg-[#f8eee9]">
-              <EventHero />
-            </div>
-            <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs font-bold text-[#654f54]">
-              <div className="rounded-xl bg-[#fff7f3] px-2 py-2.5">🎨 Cores</div>
-              <div className="rounded-xl bg-[#fff7f3] px-2 py-2.5">📸 Foto</div>
-              <div className="rounded-xl bg-[#fff7f3] px-2 py-2.5">🎁 Presentes</div>
+        <InvitationFan />
+      </section>
+
+      {/* Ocasiões: conteúdo real do produto, rolável no celular. */}
+      <section aria-labelledby="ocasioes" className="border-y border-linha bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+          <h2 id="ocasioes" className="text-sm font-semibold text-tinta-suave">Para todo tipo de comemoração</h2>
+          <ul className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible">
+            {EVENT_TYPES.filter((type) => type.key !== "other").map((type) => (
+              <li key={type.key} className="shrink-0 rounded-full border border-linha bg-papel-claro px-3.5 py-2 text-sm text-tinta-media">
+                <span aria-hidden="true">{type.emoji}</span> {type.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Como funciona: é de fato uma sequência, por isso os números. */}
+      <section id="como-funciona" className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_22rem] lg:gap-16 lg:py-24">
+        <div>
+          <h2 className="font-display text-3xl font-bold leading-tight text-tinta sm:text-[2.6rem]">Do convite à lista de presença</h2>
+          <ol className="mt-10 space-y-8">
+            {STEPS.map((step, index) => (
+              <li key={step.title} className="grid grid-cols-[2.75rem_1fr] gap-4">
+                <span className="grid size-11 place-items-center rounded-full border-2 border-vinho font-display text-lg font-bold text-vinho">
+                  {index + 1}
+                </span>
+                <div className="pt-1.5">
+                  <h3 className="text-lg font-semibold text-tinta">{step.title}</h3>
+                  <p className="mt-1 max-w-[36rem] leading-7 text-tinta-suave">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* Como a mensagem aparece na conversa do convidado. */}
+        <figure className="self-center">
+          <div className="rounded-[2rem] bg-[#e7ddd3] p-4 shadow-[inset_0_0_0_1px_rgba(43,20,32,.06)]">
+            <div className="ml-auto max-w-[19rem] overflow-hidden rounded-2xl rounded-tr-md bg-[#d9fdd3] font-[system-ui,sans-serif] text-[13px] leading-5 text-[#111b21] shadow-sm">
+              <div className="m-1 overflow-hidden rounded-xl bg-white/70">
+                <div className="grid aspect-[1.9/1] place-items-center bg-[#eee6ff] text-4xl" aria-hidden="true">🎉</div>
+                <div className="px-3 py-2">
+                  <p className="font-semibold">Aniversário de Sofia — 6 anos</p>
+                  <p className="text-[12px] text-[#54656f]">convidata.com.br</p>
+                </div>
+              </div>
+              <div className="whitespace-pre-line px-3 pb-2 pt-1.5">
+                {"Você está convidado(a)! 🎉\n\n"}
+                <strong>Aniversário de Sofia</strong>
+                {"\n📅 Sábado, 14 de março às 16h\n📍 Buffet Pula Pula\n\nVeja o convite e confirme sua presença:\n"}
+                <span className="text-[#027eb5]">convidata.com.br/c/sofia-6-anos</span>
+              </div>
+              <p className="flex items-center justify-end gap-1 px-3 pb-1.5 text-[11px] text-[#667781]">
+                16:42 <CheckCheck className="size-3.5 text-[#53bdeb]" aria-label="Lida" />
+              </p>
             </div>
           </div>
+          <figcaption className="mt-3 text-center text-sm text-tinta-suave">A mensagem que o Convidata monta para você enviar.</figcaption>
+        </figure>
+      </section>
+
+      {/* O que o convidado encontra ao abrir o link. */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+          <h2 className="max-w-xl font-display text-3xl font-bold leading-tight text-tinta sm:text-[2.6rem]">O que o convidado encontra ao abrir o link</h2>
+          <ul className="mt-10 grid gap-x-12 gap-y-9 sm:grid-cols-2">
+            {GUEST_FEATURES.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex gap-4">
+                <Icon className="mt-1 size-6 shrink-0 text-vinho" strokeWidth={1.75} aria-hidden="true" />
+                <div>
+                  <h3 className="text-lg font-semibold text-tinta">{title}</h3>
+                  <p className="mt-1 max-w-[30rem] leading-7 text-tinta-suave">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section id="recursos" className="border-y border-[#eaded7] bg-white/60">
-        <div className="mx-auto grid max-w-7xl gap-4 px-5 py-9 sm:grid-cols-2 sm:px-8 sm:py-10 lg:grid-cols-4">
-          {[
-            [Palette, "Temas e layouts", "Combinações adultas e infantis prontas para personalizar."],
-            [UsersRound, "RSVP organizado", "Adultos e crianças separados, com lista de presença em tempo real."],
-            [Gift, "Lista de presentes", "Sugestões, links de compra, imagens e reserva sem duplicidade."],
-            [Smartphone, "Feito para celular", "Convites responsivos para compartilhar no WhatsApp."],
-          ].map(([Icon, title, description]) => {
-            const FeatureIcon = Icon as typeof Palette;
-            return (
-              <article key={String(title)} className="rounded-[1.5rem] border border-[#eaded7] bg-white p-5">
-                <span className="grid size-10 place-items-center rounded-xl bg-[#f4e7e0] text-[#7d1f37]">
-                  <FeatureIcon className="size-5" />
-                </span>
-                <h3 className="mt-3 font-display text-xl font-bold text-[#3c2028]">{String(title)}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#77656a]">{String(description)}</p>
-              </article>
-            );
-          })}
+      <section className="bg-vinho text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center">
+          <div>
+            <h2 className="font-display text-3xl font-bold leading-tight sm:text-4xl">Sua próxima comemoração começa aqui.</h2>
+            <p className="mt-2 text-white/80">Crie o convite agora e envie ainda hoje.</p>
+          </div>
+          <Link href={primaryHref} className="inline-flex h-12 shrink-0 items-center rounded-full bg-white px-7 text-base font-semibold text-vinho transition hover:bg-rosado">
+            {primaryLabel}
+          </Link>
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-5 py-12 text-center sm:px-8 sm:py-14">
-        <h2 className="font-display text-3xl font-bold text-[#351820] sm:text-4xl">Uma celebração começa com um convite.</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-[#725f63] sm:text-lg">
-          Escolha um estilo, personalize os detalhes e compartilhe a sua data especial com quem você ama.
-        </p>
-        <Link href={user ? "/painel" : "/entrar?modo=cadastro"} className="mt-5 inline-flex h-11 items-center gap-2 rounded-full bg-[#7d1f37] px-7 font-bold text-white">
-          {user ? "Acessar meu painel" : "Criar conta grátis"} <ArrowRight className="size-4" />
-        </Link>
-      </section>
+      <footer className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 py-8 text-sm text-tinta-suave sm:flex-row sm:items-center sm:px-8">
+        <BrandMark compact />
+        <nav className="flex gap-5" aria-label="Rodapé">
+          <Link href="/entrar" className="hover:text-vinho">Entrar</Link>
+          <Link href="/entrar?modo=cadastro" className="hover:text-vinho">Criar conta</Link>
+        </nav>
+        <p>© {new Date().getFullYear()} Convidata</p>
+      </footer>
     </main>
   );
 }

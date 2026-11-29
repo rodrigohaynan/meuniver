@@ -237,7 +237,7 @@ export function AuthCard() {
     <button
       type="button"
       onClick={() => setShowPassword((value) => !value)}
-      className="grid size-8 shrink-0 place-items-center rounded-full text-[#806e72] hover:bg-[#f5ece7]"
+      className="grid size-8 shrink-0 place-items-center rounded-full text-tinta-suave hover:bg-rosado"
       aria-label={showPassword ? "Ocultar senha" : "Exibir senha"}
     >
       {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -245,25 +245,25 @@ export function AuthCard() {
   );
 
   return (
-    <div className="w-full rounded-[1.8rem] border border-[#dfd0c6] bg-white/95 p-5 shadow-[0_22px_65px_rgba(75,35,47,.11)] sm:p-6 xl:p-7">
-      <div className="grid grid-cols-2 rounded-full bg-[#f5ece7] p-1">
+    <div className="w-full rounded-[1.8rem] border border-linha bg-white p-5 shadow-[0_24px_60px_-28px_rgba(43,20,32,.35)] sm:p-7">
+      <div className="grid grid-cols-2 rounded-full bg-rosado p-1">
         <button
           type="button"
           onClick={() => { setMode("login"); setMessage(""); }}
-          className={`h-9 rounded-full text-sm font-bold transition ${mode === "login" || mode === "forgot" ? "bg-white text-[#6e2037] shadow-sm" : "text-[#806e72]"}`}
+          className={`h-9 rounded-full text-sm font-bold transition ${mode === "login" || mode === "forgot" ? "bg-white text-vinho-escuro shadow-sm" : "text-tinta-suave"}`}
         >
           Entrar
         </button>
         <button
           type="button"
           onClick={() => { setMode("signup"); setMessage(""); }}
-          className={`h-9 rounded-full text-sm font-bold transition ${mode === "signup" ? "bg-white text-[#6e2037] shadow-sm" : "text-[#806e72]"}`}
+          className={`h-9 rounded-full text-sm font-bold transition ${mode === "signup" ? "bg-white text-vinho-escuro shadow-sm" : "text-tinta-suave"}`}
         >
           Criar conta
         </button>
       </div>
 
-      <h1 className="mt-5 font-display text-2xl font-bold leading-[1.08] text-[#351820] sm:text-[28px]">
+      <h1 className="mt-5 font-display text-2xl font-bold leading-[1.08] text-tinta sm:text-[28px]">
         {mode === "forgot"
           ? "Recupere sua senha"
           : mode === "login"
@@ -272,7 +272,7 @@ export function AuthCard() {
             ? "Sua presença já está confirmada. Agora venha para a Convidata."
             : "Crie sua conta na Convidata"}
       </h1>
-      <p className="mt-2 text-sm leading-6 text-[#7c686d]">
+      <p className="mt-2 text-sm leading-6 text-tinta-suave">
         {mode === "forgot"
           ? "Informe o e-mail da sua conta e enviaremos um link seguro para você criar uma nova senha."
           : mode === "login"
@@ -299,7 +299,7 @@ export function AuthCard() {
             <button
               type="button"
               onClick={() => { setMode("login"); setMessage(""); }}
-              className="text-left text-sm font-bold text-[#7d1f37] hover:underline"
+              className="text-left text-sm font-bold text-vinho hover:underline"
             >
               ← Voltar para entrar
             </button>
@@ -462,18 +462,18 @@ export function AuthCard() {
               <button
                 type="button"
                 onClick={() => { setMode("forgot"); setMessage(""); setPassword(""); }}
-                className="text-sm font-bold text-[#7d1f37] hover:underline"
+                className="text-sm font-bold text-vinho hover:underline"
               >
                 Esqueci minha senha
               </button>
             </div>
 
-            <label className="flex cursor-pointer items-center gap-2 pt-1 text-sm text-[#684f55]">
+            <label className="flex cursor-pointer items-center gap-2 pt-1 text-sm text-tinta-media">
               <input
                 type="checkbox"
                 checked={rememberUser}
                 onChange={(event) => setRememberUser(event.target.checked)}
-                className="size-4 accent-[#7d1f37]"
+                className="size-4 accent-vinho"
               />
               Lembrar usuário neste dispositivo
             </label>
@@ -482,7 +482,7 @@ export function AuthCard() {
 
         <button
           disabled={busy}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#7d1f37] font-bold text-white transition hover:bg-[#64172b] disabled:opacity-60"
+          className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-vinho font-bold text-white transition hover:bg-vinho-escuro disabled:opacity-60"
         >
           {busy && <Loader2 className="size-4 animate-spin" />}
           {mode === "forgot" ? "Enviar link de recuperação" : mode === "login" ? "Entrar no painel" : "Criar minha conta"}
@@ -490,7 +490,7 @@ export function AuthCard() {
       </form>
 
       {message && (
-        <p className="mt-3 rounded-xl bg-[#fff5ed] px-4 py-3 text-sm leading-5 text-[#77543c]">
+        <p className="mt-3 rounded-xl bg-papel-claro px-4 py-3 text-sm leading-5 text-[#77543c]">
           {message}
         </p>
       )}
@@ -511,9 +511,9 @@ function Field({
 }) {
   return (
     <label className="block min-w-0">
-      <span className="text-[13px] font-bold text-[#594147]">{label}</span>
-      <div className="mt-1.5 flex min-h-11 min-w-0 items-center gap-2 rounded-xl border border-[#d9cbc3] bg-white px-3 focus-within:border-[#a96b7b] focus-within:ring-2 focus-within:ring-[#a96b7b]/15">
-        <span className="shrink-0 text-[#9b858b]">{icon}</span>
+      <span className="text-[13px] font-bold text-tinta-media">{label}</span>
+      <div className="mt-1.5 flex min-h-11 min-w-0 items-center gap-2 rounded-xl border border-linha-forte bg-white px-3 focus-within:border-vinho-claro focus-within:ring-2 focus-within:ring-vinho-claro/15">
+        <span className="shrink-0 text-tinta-suave">{icon}</span>
         {children}
         {trailing}
       </div>

@@ -253,7 +253,7 @@ export default async function PublicInvitationPage({ params }: PageProps) {
   const gifts = (giftsData ?? []) as GiftItem[];
 
   return (
-    <>
+    <div className="convite-tipografia">
       <PublicInvitation
         initialInvitation={{
           ...invitation,
@@ -273,6 +273,6 @@ export default async function PublicInvitationPage({ params }: PageProps) {
         giftProfileTitle={invitation.gift_profile_title}
         gifts={gifts}
       />
-    </>
+    </div>
   );
 }

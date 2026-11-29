@@ -449,13 +449,16 @@ export function PublicInvitation({
     }
   }
 
-  const dateText = invitation.event_date
+  // Ex.: "Quarta-feira, 2 de dezembro de 2026" (só a primeira letra em maiúscula).
+  const dateLabel = invitation.event_date
     ? new Date(`${invitation.event_date}T12:00:00`).toLocaleDateString("pt-BR", {
-        day: "2-digit",
+        weekday: "long",
+        day: "numeric",
         month: "long",
         year: "numeric",
       })
     : "";
+  const dateText = dateLabel ? dateLabel.charAt(0).toUpperCase() + dateLabel.slice(1) : "";
   const visibleGifts = gifts.filter((gift) => !gift.reserved);
 
   return (
@@ -497,7 +500,7 @@ export function PublicInvitation({
                   <div className="flex items-start gap-3 rounded-2xl bg-[var(--i-soft)]/70 px-4 py-4 text-left">
                     <CalendarDays className="mt-0.5 size-5 shrink-0 text-[var(--i-accent)]" />
                     <div>
-                      <p className="text-sm font-bold capitalize">{dateText}</p>
+                      <p className="text-sm font-bold">{dateText}</p>
                       {invitation.event_time && <p className="mt-1 text-sm text-[var(--i-muted)]">às {invitation.event_time}</p>}
                     </div>
                   </div>
@@ -669,13 +672,13 @@ export function PublicInvitation({
           <div className="text-center">
             <span className="mx-auto grid size-14 place-items-center rounded-full bg-emerald-100 text-emerald-700"><CheckCircle2 className="size-7" /></span>
             <h3 className="mt-4 font-display text-3xl font-bold">Presença confirmada!</h3>
-            <p className="mt-2 text-sm leading-6 text-[#806e72]">Sua confirmação foi enviada ao organizador. Esperamos você na comemoração.</p>
-            <div className="mt-6 rounded-2xl bg-[#fff6f1] p-5 text-left">
-              <p className="font-bold text-[#5d313e]">Gostou da Convidata?</p>
-              <p className="mt-1 text-sm leading-6 text-[#76666a]">Crie sua conta gratuitamente agora e deixe tudo pronto para, em breve, criar e gerenciar seus próprios convites.</p>
-              <a href="/entrar?modo=cadastro&origem=confirmacao" className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#7d1f37] px-5 font-bold text-white">Criar minha conta</a>
+            <p className="mt-2 text-sm leading-6 text-tinta-suave">Sua confirmação foi enviada ao organizador. Esperamos você na comemoração.</p>
+            <div className="mt-6 rounded-2xl bg-papel-claro p-5 text-left">
+              <p className="font-bold text-vinho-escuro">Gostou da Convidata?</p>
+              <p className="mt-1 text-sm leading-6 text-tinta-suave">Crie sua conta gratuitamente agora e deixe tudo pronto para, em breve, criar e gerenciar seus próprios convites.</p>
+              <a href="/entrar?modo=cadastro&origem=confirmacao" className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-vinho px-5 font-bold text-white">Criar minha conta</a>
             </div>
-            <button type="button" onClick={() => setShowRsvpSuccess(false)} className="mt-4 text-sm font-bold text-[#806e72]">Continuar no convite</button>
+            <button type="button" onClick={() => setShowRsvpSuccess(false)} className="mt-4 text-sm font-bold text-tinta-suave">Continuar no convite</button>
           </div>
         </Modal>
       )}
@@ -685,26 +688,26 @@ export function PublicInvitation({
           {!declineDone ? (
             <form onSubmit={submitDecline}>
               <h3 className="font-display text-2xl font-bold">Não poderei comparecer</h3>
-              <p className="mt-2 text-sm leading-6 text-[#806e72]">Avise o organizador para que ele possa se planejar.</p>
-              <label className="mt-5 block text-sm font-bold">Seu nome<input value={declineName} onChange={(event) => setDeclineName(event.target.value)} required minLength={2} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" /></label>
-              <label className="mt-4 block text-sm font-bold">WhatsApp (opcional)<input value={declineWhatsapp} onChange={(event) => setDeclineWhatsapp(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" /></label>
+              <p className="mt-2 text-sm leading-6 text-tinta-suave">Avise o organizador para que ele possa se planejar.</p>
+              <label className="mt-5 block text-sm font-bold">Seu nome<input value={declineName} onChange={(event) => setDeclineName(event.target.value)} required minLength={2} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" /></label>
+              <label className="mt-4 block text-sm font-bold">WhatsApp (opcional)<input value={declineWhatsapp} onChange={(event) => setDeclineWhatsapp(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" /></label>
               {declineMessage && <p className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{declineMessage}</p>}
-              <button disabled={declineBusy} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#7d1f37] px-5 font-bold text-white disabled:opacity-60">{declineBusy && <Loader2 className="size-4 animate-spin" />} Enviar resposta</button>
+              <button disabled={declineBusy} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-vinho px-5 font-bold text-white disabled:opacity-60">{declineBusy && <Loader2 className="size-4 animate-spin" />} Enviar resposta</button>
             </form>
           ) : (
             <div className="text-center">
-              <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#f4e7e0] text-[#7d1f37]"><CheckCircle2 className="size-7" /></span>
+              <span className="mx-auto grid size-14 place-items-center rounded-full bg-rosado text-vinho"><CheckCircle2 className="size-7" /></span>
               <h3 className="mt-4 font-display text-2xl font-bold">Resposta enviada</h3>
-              <p className="mt-2 text-sm leading-6 text-[#806e72]">O organizador foi informado de que você não poderá comparecer.</p>
+              <p className="mt-2 text-sm leading-6 text-tinta-suave">O organizador foi informado de que você não poderá comparecer.</p>
               {pixGiftAvailable && (
-                <div className="mt-5 rounded-2xl bg-[#fff6f1] p-5">
-                  <CircleDollarSign className="mx-auto size-8 text-[#7d1f37]" />
+                <div className="mt-5 rounded-2xl bg-papel-claro p-5">
+                  <CircleDollarSign className="mx-auto size-8 text-vinho" />
                   <p className="mt-3 font-bold">Quer deixar um presente mesmo à distância?</p>
-                  <p className="mt-1 text-sm leading-6 text-[#806e72]">Você pode escolher um valor e pagar por PIX com segurança.</p>
-                  <button type="button" onClick={openPixGift} className="mt-4 h-11 w-full rounded-full bg-[#7d1f37] px-5 font-bold text-white">Enviar presente em PIX</button>
+                  <p className="mt-1 text-sm leading-6 text-tinta-suave">Você pode escolher um valor e pagar por PIX com segurança.</p>
+                  <button type="button" onClick={openPixGift} className="mt-4 h-11 w-full rounded-full bg-vinho px-5 font-bold text-white">Enviar presente em PIX</button>
                 </div>
               )}
-              <button type="button" onClick={() => setShowDecline(false)} className="mt-4 text-sm font-bold text-[#806e72]">Fechar</button>
+              <button type="button" onClick={() => setShowDecline(false)} className="mt-4 text-sm font-bold text-tinta-suave">Fechar</button>
             </div>
           )}
         </Modal>
@@ -715,43 +718,43 @@ export function PublicInvitation({
           {!pixData ? (
             <form onSubmit={createPixGift}>
               <div className="flex items-start gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[#f4e7e0] text-[#7d1f37]"><CircleDollarSign className="size-5" /></span>
+                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-rosado text-vinho"><CircleDollarSign className="size-5" /></span>
                 <div>
                   <h3 className="font-display text-2xl font-bold">Presente em PIX</h3>
-                  <p className="mt-1 text-sm leading-6 text-[#806e72]">Escolha um valor. O pagamento será processado pelo Mercado Pago.</p>
+                  <p className="mt-1 text-sm leading-6 text-tinta-suave">Escolha um valor. O pagamento será processado pelo Mercado Pago.</p>
                 </div>
               </div>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <label className="block text-sm font-bold sm:col-span-2">Seu nome<input value={pixGuestName} onChange={(event) => setPixGuestName(event.target.value)} required minLength={2} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" /></label>
-                <label className="block text-sm font-bold">E-mail<input type="email" value={pixGuestEmail} onChange={(event) => setPixGuestEmail(event.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" /></label>
-                <label className="block text-sm font-bold">CPF<input value={pixCpf} onChange={(event) => setPixCpf(formatCpf(event.target.value))} required inputMode="numeric" className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" placeholder="000.000.000-00" /></label>
-                <label className="block text-sm font-bold">WhatsApp (opcional)<input value={pixGuestWhatsapp} onChange={(event) => setPixGuestWhatsapp(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" /></label>
-                <label className="block text-sm font-bold">Valor do presente<input type="number" min="5" max="10000" step="0.01" value={pixAmount} onChange={(event) => setPixAmount(event.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" /></label>
+                <label className="block text-sm font-bold sm:col-span-2">Seu nome<input value={pixGuestName} onChange={(event) => setPixGuestName(event.target.value)} required minLength={2} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" /></label>
+                <label className="block text-sm font-bold">E-mail<input type="email" value={pixGuestEmail} onChange={(event) => setPixGuestEmail(event.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" /></label>
+                <label className="block text-sm font-bold">CPF<input value={pixCpf} onChange={(event) => setPixCpf(formatCpf(event.target.value))} required inputMode="numeric" className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" placeholder="000.000.000-00" /></label>
+                <label className="block text-sm font-bold">WhatsApp (opcional)<input value={pixGuestWhatsapp} onChange={(event) => setPixGuestWhatsapp(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" /></label>
+                <label className="block text-sm font-bold">Valor do presente<input type="number" min="5" max="10000" step="0.01" value={pixAmount} onChange={(event) => setPixAmount(event.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" /></label>
               </div>
 
               <PixFeeNote amount={Number(pixAmount)} config={pixFeeConfig} />
               {pixError && <p className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{pixError}</p>}
-              <button disabled={pixBusy} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#7d1f37] px-5 font-bold text-white disabled:opacity-60">{pixBusy && <Loader2 className="size-4 animate-spin" />} Gerar PIX</button>
+              <button disabled={pixBusy} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-vinho px-5 font-bold text-white disabled:opacity-60">{pixBusy && <Loader2 className="size-4 animate-spin" />} Gerar PIX</button>
             </form>
           ) : pixApproved ? (
             <div className="text-center">
               <span className="mx-auto grid size-16 place-items-center rounded-full bg-emerald-100 text-emerald-700"><CheckCircle2 className="size-8" /></span>
               <h3 className="mt-4 font-display text-3xl font-bold">Presente recebido!</h3>
-              <p className="mt-2 text-sm leading-6 text-[#806e72]">Pagamento confirmado. O presente já está na conta Mercado Pago do organizador.</p>
-              <button type="button" onClick={() => setShowPixGift(false)} className="mt-5 h-11 rounded-full bg-[#7d1f37] px-6 font-bold text-white">Concluir</button>
+              <p className="mt-2 text-sm leading-6 text-tinta-suave">Pagamento confirmado. O presente já está na conta Mercado Pago do organizador.</p>
+              <button type="button" onClick={() => setShowPixGift(false)} className="mt-5 h-11 rounded-full bg-vinho px-6 font-bold text-white">Concluir</button>
             </div>
           ) : (
             <div className="text-center">
               <h3 className="font-display text-2xl font-bold">Pague o PIX</h3>
-              <p className="mt-2 text-sm leading-6 text-[#806e72]">Presente de <strong>{formatCurrency(pixData.amount)}</strong>{pixData.total && pixData.total > pixData.amount ? <> • total do PIX <strong>{formatCurrency(pixData.total)}</strong> (inclui taxa de serviço)</> : null}. A confirmação será atualizada automaticamente.</p>
+              <p className="mt-2 text-sm leading-6 text-tinta-suave">Presente de <strong>{formatCurrency(pixData.amount)}</strong>{pixData.total && pixData.total > pixData.amount ? <> • total do PIX <strong>{formatCurrency(pixData.total)}</strong> (inclui taxa de serviço)</> : null}. A confirmação será atualizada automaticamente.</p>
 
-              {pixData.qrCodeBase64 && <img src={`data:image/png;base64,${pixData.qrCodeBase64}`} alt="QR Code PIX" className="mx-auto mt-5 size-64 max-w-full rounded-2xl border border-[#eaded7] bg-white p-3" />}
+              {pixData.qrCodeBase64 && <img src={`data:image/png;base64,${pixData.qrCodeBase64}`} alt="QR Code PIX" className="mx-auto mt-5 size-64 max-w-full rounded-2xl border border-linha bg-white p-3" />}
               {pixData.qrCode && (
-                <button type="button" onClick={() => void copyPixCode()} className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-[#7d1f37] px-5 font-bold text-white"><Clipboard className="size-4" /> {pixCopied ? "Código copiado" : "Copiar PIX copia e cola"}</button>
+                <button type="button" onClick={() => void copyPixCode()} className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-vinho px-5 font-bold text-white"><Clipboard className="size-4" /> {pixCopied ? "Código copiado" : "Copiar PIX copia e cola"}</button>
               )}
-              {pixData.ticketUrl && <a href={pixData.ticketUrl} target="_blank" rel="noreferrer" className="mx-auto mt-3 block w-fit text-sm font-bold text-[#7d1f37]">Abrir pagamento <ExternalLink className="ml-1 inline size-3.5" /></a>}
-              <div className="mt-5 flex items-center justify-center gap-2 text-sm font-bold text-[#806e72]"><Loader2 className="size-4 animate-spin" /> Aguardando confirmação…</div>
+              {pixData.ticketUrl && <a href={pixData.ticketUrl} target="_blank" rel="noreferrer" className="mx-auto mt-3 block w-fit text-sm font-bold text-vinho">Abrir pagamento <ExternalLink className="ml-1 inline size-3.5" /></a>}
+              <div className="mt-5 flex items-center justify-center gap-2 text-sm font-bold text-tinta-suave"><Loader2 className="size-4 animate-spin" /> Aguardando confirmação…</div>
               {pixError && <p className="mt-3 text-sm text-red-700">{pixError}</p>}
             </div>
           )}
@@ -760,12 +763,12 @@ export function PublicInvitation({
 
       {reservationGift && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/45 p-4">
-          <form onSubmit={reserveGift} className="mx-auto mt-16 w-full max-w-md rounded-[1.7rem] bg-white p-6 text-[#351820] shadow-2xl">
+          <form onSubmit={reserveGift} className="mx-auto mt-16 w-full max-w-md rounded-[1.7rem] bg-white p-6 text-tinta shadow-2xl">
             <h3 className="font-display text-2xl font-bold">Vou dar: {reservationGift.name}</h3>
-            <p className="mt-2 text-sm leading-6 text-[#806e72]">Seu nome fica visível somente para o responsável pelo convite.</p>
-            <label className="mt-5 block text-sm font-bold">Seu nome<input value={guestName} onChange={(event) => setGuestName(event.target.value)} required minLength={2} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" /></label>
-            <label className="mt-4 block text-sm font-bold">WhatsApp ou contato (opcional)<input value={guestContact} onChange={(event) => setGuestContact(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" /></label>
-            <div className="mt-5 flex gap-2"><button className="h-10 rounded-full bg-[#7d1f37] px-5 text-sm font-bold text-white">Confirmar escolha</button><button type="button" onClick={() => setReservationGift(null)} className="h-10 rounded-full border border-[#d8c7bd] px-4 text-sm font-bold">Cancelar</button></div>
+            <p className="mt-2 text-sm leading-6 text-tinta-suave">Seu nome fica visível somente para o responsável pelo convite.</p>
+            <label className="mt-5 block text-sm font-bold">Seu nome<input value={guestName} onChange={(event) => setGuestName(event.target.value)} required minLength={2} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" /></label>
+            <label className="mt-4 block text-sm font-bold">WhatsApp ou contato (opcional)<input value={guestContact} onChange={(event) => setGuestContact(event.target.value)} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" /></label>
+            <div className="mt-5 flex gap-2"><button className="h-10 rounded-full bg-vinho px-5 text-sm font-bold text-white">Confirmar escolha</button><button type="button" onClick={() => setReservationGift(null)} className="h-10 rounded-full border border-linha-forte px-4 text-sm font-bold">Cancelar</button></div>
           </form>
         </div>
       )}
@@ -784,8 +787,8 @@ function Modal({
 }) {
   return (
     <div className="fixed inset-0 z-[70] overflow-y-auto bg-black/50 p-4">
-      <div className={`relative mx-auto mt-10 w-full ${wide ? "max-w-xl" : "max-w-md"} rounded-[1.8rem] bg-white p-6 text-[#351820] shadow-2xl sm:p-7`}>
-        <button type="button" onClick={onClose} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-[#f7efeb] text-[#806e72]" aria-label="Fechar"><X className="size-4" /></button>
+      <div className={`relative mx-auto mt-10 w-full ${wide ? "max-w-xl" : "max-w-md"} rounded-[1.8rem] bg-white p-6 text-tinta shadow-2xl sm:p-7`}>
+        <button type="button" onClick={onClose} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-rosado text-tinta-suave" aria-label="Fechar"><X className="size-4" /></button>
         {children}
       </div>
     </div>

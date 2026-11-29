@@ -229,14 +229,14 @@ export function AccountSettings({ initialProfile }: { initialProfile: AccountPro
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(320px,.65fr)] lg:items-start">
-      <section className="rounded-[1.8rem] border border-[#e4d8d0] bg-[#fffdfa] p-5 shadow-[0_12px_40px_rgba(83,48,58,.045)] sm:p-7">
+      <section className="rounded-[1.8rem] border border-linha bg-papel-claro p-5 shadow-[0_12px_40px_rgba(83,48,58,.045)] sm:p-7">
         <div className="flex items-start gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[#f5ece7] text-[#7d1f37]">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-rosado text-vinho">
             <UserRound className="size-5" />
           </span>
           <div>
-            <h2 className="font-display text-2xl font-bold text-[#351820]">Meus dados</h2>
-            <p className="mt-1 text-sm leading-6 text-[#806e72]">
+            <h2 className="font-display text-2xl font-bold text-tinta">Meus dados</h2>
+            <p className="mt-1 text-sm leading-6 text-tinta-suave">
               Estas informações ficam vinculadas à sua conta de organizador.
             </p>
           </div>
@@ -299,30 +299,30 @@ export function AccountSettings({ initialProfile }: { initialProfile: AccountPro
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button disabled={profileBusy} className="inline-flex h-11 items-center gap-2 rounded-full bg-[#7d1f37] px-5 font-bold text-white disabled:opacity-60">
+            <button disabled={profileBusy} className="inline-flex h-11 items-center gap-2 rounded-full bg-vinho px-5 font-bold text-white disabled:opacity-60">
               {profileBusy ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
               Salvar meus dados
             </button>
-            {profileMessage && <p className="text-sm font-semibold text-[#765f65]">{profileMessage}</p>}
+            {profileMessage && <p className="text-sm font-semibold text-tinta-suave">{profileMessage}</p>}
           </div>
         </form>
       </section>
 
       <div className="space-y-6">
-        <section className="rounded-[1.8rem] border border-[#e4d8d0] bg-[#fffdfa] p-5 shadow-[0_12px_40px_rgba(83,48,58,.045)] sm:p-6">
+        <section className="rounded-[1.8rem] border border-linha bg-papel-claro p-5 shadow-[0_12px_40px_rgba(83,48,58,.045)] sm:p-6">
           <div className="flex items-start gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f5ece7] text-[#7d1f37]">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-rosado text-vinho">
               <ShieldCheck className="size-5" />
             </span>
             <div>
-              <h2 className="font-display text-xl font-bold text-[#351820]">Segurança</h2>
-              <p className="mt-1 text-sm text-[#806e72]">Altere sua senha de acesso.</p>
+              <h2 className="font-display text-xl font-bold text-tinta">Segurança</h2>
+              <p className="mt-1 text-sm text-tinta-suave">Altere sua senha de acesso.</p>
             </div>
           </div>
 
           <form onSubmit={changePassword} className="mt-5 space-y-4">
             <Field label="Nova senha" icon={<LockKeyhole className="size-4" />} trailing={
-              <button type="button" onClick={() => setShowPassword((value) => !value)} className="grid size-8 shrink-0 place-items-center rounded-full text-[#806e72] hover:bg-[#f5ece7]" aria-label={showPassword ? "Ocultar senha" : "Exibir senha"}>
+              <button type="button" onClick={() => setShowPassword((value) => !value)} className="grid size-8 shrink-0 place-items-center rounded-full text-tinta-suave hover:bg-rosado" aria-label={showPassword ? "Ocultar senha" : "Exibir senha"}>
                 {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
               </button>
             }>
@@ -333,24 +333,24 @@ export function AccountSettings({ initialProfile }: { initialProfile: AccountPro
               <input type={showPassword ? "text" : "password"} value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required minLength={6} autoComplete="new-password" className="min-w-0 flex-1 bg-transparent outline-none" placeholder="Repita a nova senha" />
             </Field>
 
-            <button disabled={passwordBusy} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#7d1f37] bg-white px-5 font-bold text-[#7d1f37] disabled:opacity-60">
+            <button disabled={passwordBusy} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-vinho bg-white px-5 font-bold text-vinho disabled:opacity-60">
               {passwordBusy && <Loader2 className="size-4 animate-spin" />}
               Alterar senha
             </button>
 
-            {passwordMessage && <p className="text-sm font-semibold text-[#765f65]">{passwordMessage}</p>}
+            {passwordMessage && <p className="text-sm font-semibold text-tinta-suave">{passwordMessage}</p>}
           </form>
         </section>
 
-        <section className="rounded-[1.8rem] border border-[#e4d8d0] bg-white p-5 sm:p-6">
-          <p className="text-xs font-bold uppercase tracking-[.12em] text-[#9a7e85]">Informações da conta</p>
+        <section className="rounded-[1.8rem] border border-linha bg-white p-5 sm:p-6">
+          <p className="text-xs font-bold text-tinta-suave">Informações da conta</p>
           <div className="mt-4 space-y-3 text-sm">
-            <div className="flex items-center justify-between gap-4 border-b border-[#eee4de] pb-3">
-              <span className="text-[#806e72]">Conta criada em</span>
-              <strong className="text-right text-[#4e343a]">{formatCreatedAt(initialProfile.created_at)}</strong>
+            <div className="flex items-center justify-between gap-4 border-b border-linha pb-3">
+              <span className="text-tinta-suave">Conta criada em</span>
+              <strong className="text-right text-tinta-media">{formatCreatedAt(initialProfile.created_at)}</strong>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <span className="text-[#806e72]">Situação</span>
+              <span className="text-tinta-suave">Situação</span>
               <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Conta ativa</span>
             </div>
           </div>
@@ -373,9 +373,9 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="text-sm font-bold text-[#594147]">{label}</span>
-      <div className="mt-2 flex min-h-12 items-center gap-2 rounded-xl border border-[#d9cbc3] bg-white px-3 focus-within:border-[#a96b7b] focus-within:ring-2 focus-within:ring-[#a96b7b]/15">
-        <span className="text-[#9b858b]">{icon}</span>
+      <span className="text-sm font-bold text-tinta-media">{label}</span>
+      <div className="mt-2 flex min-h-12 items-center gap-2 rounded-xl border border-linha-forte bg-white px-3 focus-within:border-vinho-claro focus-within:ring-2 focus-within:ring-vinho-claro/15">
+        <span className="text-tinta-suave">{icon}</span>
         {children}
         {trailing}
       </div>

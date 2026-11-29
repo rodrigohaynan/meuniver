@@ -785,21 +785,21 @@ export function InvitationEditor({
 
   return (
     <div className="space-y-6">
-      <section className="overflow-hidden rounded-[2rem] border border-[#e4d8d0] bg-[#fffdfa] shadow-[0_14px_45px_rgba(83,48,58,.06)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eee4de] px-5 py-4 sm:px-7">
+      <section className="overflow-hidden rounded-[2rem] border border-linha bg-papel-claro shadow-[0_14px_45px_rgba(83,48,58,.06)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-linha px-5 py-4 sm:px-7">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.14em] text-[#9a7438]">Prévia do convite</p>
-            <p className="mt-1 text-sm font-semibold text-[#765f65]">Edite abaixo e acompanhe o resultado sem um painel pesado.</p>
+            <p className="text-xs font-bold text-ouro">Prévia do convite</p>
+            <p className="mt-1 text-sm font-semibold text-tinta-suave">Edite abaixo e acompanhe o resultado sem um painel pesado.</p>
           </div>
           <div className="flex max-w-full flex-wrap items-center gap-2">
-            <span className={`inline-flex h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold ${invitation.status === "published" ? "bg-emerald-50 text-emerald-700" : "bg-[#f5ece7] text-[#765f65]"}`}>{invitation.status === "published" ? "Publicado" : "Rascunho"}</span>
+            <span className={`inline-flex h-8 shrink-0 items-center rounded-full px-3 text-xs font-bold ${invitation.status === "published" ? "bg-emerald-50 text-emerald-700" : "bg-rosado text-tinta-suave"}`}>{invitation.status === "published" ? "Publicado" : "Rascunho"}</span>
             {invitation.status === "published" && (
               <>
                 <a
                   href={`/c/${invitation.slug}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#e0cbd2] bg-white px-2.5 text-xs font-bold text-[#7d1f37]"
+                  className="inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-linha-forte bg-white px-2.5 text-xs font-bold text-vinho"
                 >
                   Abrir convite <ExternalLink className="size-3.5" />
                 </a>
@@ -822,14 +822,14 @@ export function InvitationEditor({
           ].map(([key, Icon, label]) => {
             const TabIcon = Icon as typeof Settings2;
             return (
-              <button key={String(key)} type="button" onClick={() => setTab(key as Tab)} className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-bold transition ${tab === key ? "bg-[#7d1f37] text-white" : "border border-[#ded0c8] bg-white text-[#684f55] hover:bg-[#fff9f5]"}`}>
+              <button key={String(key)} type="button" onClick={() => setTab(key as Tab)} className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-bold transition ${tab === key ? "bg-vinho text-white" : "border border-linha-forte bg-white text-tinta-media hover:bg-papel-claro"}`}>
                 <TabIcon className="size-4" /> {String(label)}
               </button>
             );
           })}
         </div>
 
-        <div className="mt-4 rounded-[1.8rem] border border-[#e4d8d0] bg-[#fffdfa] p-5 shadow-[0_12px_40px_rgba(83,48,58,.045)] sm:p-7">
+        <div className="mt-4 rounded-[1.8rem] border border-linha bg-papel-claro p-5 shadow-[0_12px_40px_rgba(83,48,58,.045)] sm:p-7">
           {tab === "content" && (
             <div>
               <SectionTitle title="Informações do evento" description="Personalize os dados do evento que aparecerão para seus convidados." />
@@ -854,7 +854,7 @@ export function InvitationEditor({
                           : invitation.invitation_text,
                       });
                     }}
-                    className="h-11 w-full rounded-xl border border-[#d8c7bd] bg-white px-3 text-sm outline-none focus:border-[#9e6172]"
+                    className="h-11 w-full rounded-xl border border-linha-forte bg-white px-3 text-sm outline-none focus:border-vinho-claro"
                   >
                     {EVENT_TYPES.map((type) => <option key={type.key} value={type.key}>{type.label}</option>)}
                   </select>
@@ -901,9 +901,9 @@ export function InvitationEditor({
               <SectionTitle title="Estilo do convite" description="Escolha uma combinação pronta e um formato. O conteúdo continua o mesmo." />
               <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {THEMES.map((item) => (
-                  <button key={item.key} type="button" onClick={() => setInvitation({ ...invitation, theme_key: item.key })} className={`rounded-2xl border p-4 text-left transition ${invitation.theme_key === item.key ? "border-[#7d1f37] bg-[#fff8f5] ring-2 ring-[#7d1f37]/10" : "border-[#dfd0c6] bg-white hover:border-[#c9b2a6]"}`}>
+                  <button key={item.key} type="button" onClick={() => setInvitation({ ...invitation, theme_key: item.key })} className={`rounded-2xl border p-4 text-left transition ${invitation.theme_key === item.key ? "border-vinho bg-papel-claro ring-2 ring-vinho/10" : "border-linha-forte bg-white hover:border-linha-forte"}`}>
                     <div className="flex gap-2">{[item.colors.background, item.colors.accent, item.colors.accentSoft, item.colors.text].map((color) => <span key={color} className="size-8 rounded-full border border-black/5" style={{ background: color }} />)}</div>
-                    <div className="mt-3 flex items-center justify-between gap-3"><div><p className="font-bold">{item.label}</p><p className="mt-1 text-xs text-[#806e72]">{item.description}</p></div>{invitation.theme_key === item.key && <Check className="size-5 text-[#7d1f37]" />}</div>
+                    <div className="mt-3 flex items-center justify-between gap-3"><div><p className="font-bold">{item.label}</p><p className="mt-1 text-xs text-tinta-suave">{item.description}</p></div>{invitation.theme_key === item.key && <Check className="size-5 text-vinho" />}</div>
                   </button>
                 ))}
               </div>
@@ -911,8 +911,8 @@ export function InvitationEditor({
               <h3 className="mt-8 font-display text-xl font-bold">Formato</h3>
               <div className="mt-3 grid gap-3 sm:grid-cols-3">
                 {LAYOUTS.map((layout) => (
-                  <button key={layout.key} type="button" onClick={() => setInvitation({ ...invitation, layout_key: layout.key })} className={`rounded-2xl border p-4 text-left transition ${invitation.layout_key === layout.key ? "border-[#7d1f37] bg-[#fff8f5]" : "border-[#dfd0c6] bg-white"}`}>
-                    <p className="font-bold">{layout.label}</p><p className="mt-1 text-xs leading-5 text-[#806e72]">{layout.description}</p>
+                  <button key={layout.key} type="button" onClick={() => setInvitation({ ...invitation, layout_key: layout.key })} className={`rounded-2xl border p-4 text-left transition ${invitation.layout_key === layout.key ? "border-vinho bg-papel-claro" : "border-linha-forte bg-white"}`}>
+                    <p className="font-bold">{layout.label}</p><p className="mt-1 text-xs leading-5 text-tinta-suave">{layout.description}</p>
                   </button>
                 ))}
               </div>
@@ -924,7 +924,7 @@ export function InvitationEditor({
               <SectionTitle title="Foto principal" description="Ajuste a foto dentro da janela do convite. O enquadramento abaixo será o mesmo da página publicada." />
               <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,.65fr)]">
                 <div>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] border border-[#dbc9be] bg-[#f5ece7] sm:aspect-[16/9]">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] border border-linha-forte bg-rosado sm:aspect-[16/9]">
                     {invitation.hero_image_url ? (
                       <img
                         src={invitation.hero_image_url}
@@ -933,26 +933,26 @@ export function InvitationEditor({
                         style={heroImageStyle(invitation)}
                       />
                     ) : (
-                      <div className="grid h-full place-items-center text-center text-[#907d82]"><div><ImagePlus className="mx-auto size-10" /><p className="mt-3 font-bold">Nenhuma foto enviada</p></div></div>
+                      <div className="grid h-full place-items-center text-center text-tinta-suave"><div><ImagePlus className="mx-auto size-10" /><p className="mt-3 font-bold">Nenhuma foto enviada</p></div></div>
                     )}
                   </div>
-                  <div className="mt-3 rounded-2xl bg-[#faf5f1] px-4 py-3 text-xs leading-5 text-[#76666a]">
-                    <strong className="text-[#4e343a]">Dimensão ideal:</strong> 1600 × 1200 px (proporção 4:3) ou maior. Mínimo recomendado: 1200 × 900 px. JPG ou WEBP costuma dar o melhor resultado. Mantenha rostos e textos importantes próximos ao centro para funcionar bem no celular e no computador.
+                  <div className="mt-3 rounded-2xl bg-papel-claro px-4 py-3 text-xs leading-5 text-tinta-suave">
+                    <strong className="text-tinta-media">Dimensão ideal:</strong> 1600 × 1200 px (proporção 4:3) ou maior. Mínimo recomendado: 1200 × 900 px. JPG ou WEBP costuma dar o melhor resultado. Mantenha rostos e textos importantes próximos ao centro para funcionar bem no celular e no computador.
                   </div>
                 </div>
 
                 <div className="space-y-5">
                   <div className="flex flex-wrap gap-2">
-                    <label className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-[#7d1f37] px-5 font-bold text-white"><ImagePlus className="size-4" /> {invitation.hero_image_url ? "Trocar foto" : "Escolher foto"}<input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(event) => void uploadHero(event.target.files?.[0])} /></label>
-                    {invitation.hero_image_url && <button type="button" onClick={() => setInvitation({ ...invitation, hero_image_zoom: 1, hero_image_x: 50, hero_image_y: 50 })} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#d8c7bd] bg-white px-4 text-sm font-bold text-[#684f55]"><RotateCcw className="size-4" /> Centralizar</button>}
+                    <label className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-vinho px-5 font-bold text-white"><ImagePlus className="size-4" /> {invitation.hero_image_url ? "Trocar foto" : "Escolher foto"}<input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(event) => void uploadHero(event.target.files?.[0])} /></label>
+                    {invitation.hero_image_url && <button type="button" onClick={() => setInvitation({ ...invitation, hero_image_zoom: 1, hero_image_x: 50, hero_image_y: 50 })} className="inline-flex h-11 items-center gap-2 rounded-full border border-linha-forte bg-white px-4 text-sm font-bold text-tinta-media"><RotateCcw className="size-4" /> Centralizar</button>}
                   </div>
 
                   <RangeControl icon={<Plus className="size-4" />} label="Zoom" value={invitation.hero_image_zoom} min={PHOTO_ZOOM_MIN} max={PHOTO_ZOOM_MAX} step={0.05} valueLabel={`${Math.round(invitation.hero_image_zoom * 100)}%`} disabled={!invitation.hero_image_url} onChange={(value) => setInvitation({ ...invitation, hero_image_zoom: value })} />
                   <RangeControl icon={<MoveHorizontal className="size-4" />} label="Posição horizontal" value={invitation.hero_image_x} min={0} max={100} step={1} valueLabel={`${Math.round(invitation.hero_image_x)}%`} disabled={!invitation.hero_image_url} onChange={(value) => setInvitation({ ...invitation, hero_image_x: value })} />
                   <RangeControl icon={<MoveVertical className="size-4" />} label="Posição vertical" value={invitation.hero_image_y} min={0} max={100} step={1} valueLabel={`${Math.round(invitation.hero_image_y)}%`} disabled={!invitation.hero_image_url} onChange={(value) => setInvitation({ ...invitation, hero_image_y: value })} />
                   <div className="flex gap-2">
-                    <button type="button" disabled={!invitation.hero_image_url || invitation.hero_image_zoom <= PHOTO_ZOOM_MIN} onClick={() => setInvitation({ ...invitation, hero_image_zoom: Math.max(PHOTO_ZOOM_MIN, Number((invitation.hero_image_zoom - .1).toFixed(2))) })} className="inline-flex size-10 items-center justify-center rounded-full border border-[#d8c7bd] bg-white disabled:opacity-40" aria-label="Diminuir zoom"><Minus className="size-4" /></button>
-                    <button type="button" disabled={!invitation.hero_image_url || invitation.hero_image_zoom >= PHOTO_ZOOM_MAX} onClick={() => setInvitation({ ...invitation, hero_image_zoom: Math.min(PHOTO_ZOOM_MAX, Number((invitation.hero_image_zoom + .1).toFixed(2))) })} className="inline-flex size-10 items-center justify-center rounded-full border border-[#d8c7bd] bg-white disabled:opacity-40" aria-label="Aumentar zoom"><Plus className="size-4" /></button>
+                    <button type="button" disabled={!invitation.hero_image_url || invitation.hero_image_zoom <= PHOTO_ZOOM_MIN} onClick={() => setInvitation({ ...invitation, hero_image_zoom: Math.max(PHOTO_ZOOM_MIN, Number((invitation.hero_image_zoom - .1).toFixed(2))) })} className="inline-flex size-10 items-center justify-center rounded-full border border-linha-forte bg-white disabled:opacity-40" aria-label="Diminuir zoom"><Minus className="size-4" /></button>
+                    <button type="button" disabled={!invitation.hero_image_url || invitation.hero_image_zoom >= PHOTO_ZOOM_MAX} onClick={() => setInvitation({ ...invitation, hero_image_zoom: Math.min(PHOTO_ZOOM_MAX, Number((invitation.hero_image_zoom + .1).toFixed(2))) })} className="inline-flex size-10 items-center justify-center rounded-full border border-linha-forte bg-white disabled:opacity-40" aria-label="Aumentar zoom"><Plus className="size-4" /></button>
                   </div>
                 </div>
               </div>
@@ -963,18 +963,18 @@ export function InvitationEditor({
             <div>
               <SectionTitle title="Lista de presentes" description="Foto manual tem prioridade. Sem foto manual, o sistema salva uma cópia da imagem do link para evitar anúncios quebrados." />
 
-              <div className="mt-5 rounded-2xl border border-[#e3d6cf] bg-white p-4 sm:p-5">
+              <div className="mt-5 rounded-2xl border border-linha bg-white p-4 sm:p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <h3 className="font-display text-lg font-bold text-[#351820]">Mensagem da seção de presentes</h3>
-                    <p className="mt-1 text-xs leading-5 text-[#806e72]">
+                    <h3 className="font-display text-lg font-bold text-tinta">Mensagem da seção de presentes</h3>
+                    <p className="mt-1 text-xs leading-5 text-tinta-suave">
                       Este texto aparece logo abaixo de “Sugestões de presentes” para os convidados.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setInvitation((current) => ({ ...current, gift_intro_text: DEFAULT_GIFT_INTRO_TEXT }))}
-                    className="rounded-full border border-[#d8c7bd] bg-white px-3 py-2 text-xs font-bold text-[#684f55]"
+                    className="rounded-full border border-linha-forte bg-white px-3 py-2 text-xs font-bold text-tinta-media"
                   >
                     Restaurar padrão
                   </button>
@@ -984,15 +984,15 @@ export function InvitationEditor({
                   onChange={(event) => setInvitation((current) => ({ ...current, gift_intro_text: event.target.value.slice(0, 600) }))}
                   maxLength={600}
                   rows={4}
-                  className="mt-4 w-full rounded-xl border border-[#d8c7bd] bg-white px-3 py-3 text-sm leading-6 outline-none focus:border-[#9e6172] focus:ring-2 focus:ring-[#9e6172]/10"
+                  className="mt-4 w-full rounded-xl border border-linha-forte bg-white px-3 py-3 text-sm leading-6 outline-none focus:border-vinho-claro focus:ring-2 focus:ring-vinho-claro/10"
                 />
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs text-[#907d82]">{invitation.gift_intro_text.length}/600 caracteres</span>
+                  <span className="text-xs text-tinta-suave">{invitation.gift_intro_text.length}/600 caracteres</span>
                   <button
                     type="button"
                     disabled={saving || !invitation.gift_intro_text.trim()}
                     onClick={() => void saveInvitation()}
-                    className="inline-flex h-9 items-center gap-2 rounded-full bg-[#7d1f37] px-4 text-xs font-bold text-white disabled:opacity-50"
+                    className="inline-flex h-9 items-center gap-2 rounded-full bg-vinho px-4 text-xs font-bold text-white disabled:opacity-50"
                   >
                     {saving ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
                     Salvar mensagem
@@ -1000,30 +1000,30 @@ export function InvitationEditor({
                 </div>
               </div>
 
-              <div className="mt-5 grid gap-3 rounded-2xl bg-[#faf6f3] p-4 sm:grid-cols-2">
+              <div className="mt-5 grid gap-3 rounded-2xl bg-papel p-4 sm:grid-cols-2">
                 <Field label="Nome"><Input value={newGift.name} onChange={(value) => setNewGift({ ...newGift, name: value })} placeholder="Ex.: Mochila média" /></Field>
                 <Field label="Observação"><Input value={newGift.price_hint} onChange={(value) => setNewGift({ ...newGift, price_hint: value })} placeholder="Cor, tamanho..." /></Field>
                 <div className="sm:col-span-2"><Field label="Descrição"><Input value={newGift.description} onChange={(value) => setNewGift({ ...newGift, description: value })} /></Field></div>
                 <div className="sm:col-span-2"><Field label="Link de sugestão"><Input value={newGift.suggestion_url} onChange={(value) => setNewGift({ ...newGift, suggestion_url: value })} placeholder="https://..." /></Field></div>
                 <fieldset className="sm:col-span-2">
-                  <legend className="mb-2 text-sm font-bold text-[#594147]">Como os convidados podem escolher este presente?</legend>
+                  <legend className="mb-2 text-sm font-bold text-tinta-media">Como os convidados podem escolher este presente?</legend>
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${newGift.reservation_mode === "multiple" ? "border-[#8e4056] bg-white ring-2 ring-[#8e4056]/10" : "border-[#d8c7bd] bg-white/70"}`}>
-                      <input type="radio" name="new-gift-reservation-mode" value="multiple" checked={newGift.reservation_mode === "multiple"} onChange={() => setNewGift((current) => ({ ...current, reservation_mode: "multiple" }))} className="mt-1 accent-[#7d1f37]" />
-                      <span><strong className="block text-sm text-[#3c2028]">Sugestão aberta</strong><span className="mt-1 block text-xs leading-5 text-[#806e72]">Ex.: fraldas, roupas e mimos. Várias pessoas podem escolher e a sugestão continua disponível.</span></span>
+                    <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${newGift.reservation_mode === "multiple" ? "border-vinho-claro bg-white ring-2 ring-vinho-claro/10" : "border-linha-forte bg-white/70"}`}>
+                      <input type="radio" name="new-gift-reservation-mode" value="multiple" checked={newGift.reservation_mode === "multiple"} onChange={() => setNewGift((current) => ({ ...current, reservation_mode: "multiple" }))} className="mt-1 accent-vinho" />
+                      <span><strong className="block text-sm text-tinta">Sugestão aberta</strong><span className="mt-1 block text-xs leading-5 text-tinta-suave">Ex.: fraldas, roupas e mimos. Várias pessoas podem escolher e a sugestão continua disponível.</span></span>
                     </label>
-                    <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${newGift.reservation_mode === "single" ? "border-[#8e4056] bg-white ring-2 ring-[#8e4056]/10" : "border-[#d8c7bd] bg-white/70"}`}>
-                      <input type="radio" name="new-gift-reservation-mode" value="single" checked={newGift.reservation_mode === "single"} onChange={() => setNewGift((current) => ({ ...current, reservation_mode: "single" }))} className="mt-1 accent-[#7d1f37]" />
-                      <span><strong className="block text-sm text-[#3c2028]">Presente único</strong><span className="mt-1 block text-xs leading-5 text-[#806e72]">Ex.: bicicleta ou brinquedo específico. Fica indisponível após a primeira escolha.</span></span>
+                    <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${newGift.reservation_mode === "single" ? "border-vinho-claro bg-white ring-2 ring-vinho-claro/10" : "border-linha-forte bg-white/70"}`}>
+                      <input type="radio" name="new-gift-reservation-mode" value="single" checked={newGift.reservation_mode === "single"} onChange={() => setNewGift((current) => ({ ...current, reservation_mode: "single" }))} className="mt-1 accent-vinho" />
+                      <span><strong className="block text-sm text-tinta">Presente único</strong><span className="mt-1 block text-xs leading-5 text-tinta-suave">Ex.: bicicleta ou brinquedo específico. Fica indisponível após a primeira escolha.</span></span>
                     </label>
                   </div>
                 </fieldset>
-                <button type="button" onClick={() => void addGift()} disabled={giftBusy || newGift.name.trim().length < 2} className="h-10 rounded-full bg-[#7d1f37] px-4 text-sm font-bold text-white disabled:opacity-50">{giftBusy ? "Adicionando…" : "Adicionar presente"}</button>
+                <button type="button" onClick={() => void addGift()} disabled={giftBusy || newGift.name.trim().length < 2} className="h-10 rounded-full bg-vinho px-4 text-sm font-bold text-white disabled:opacity-50">{giftBusy ? "Adicionando…" : "Adicionar presente"}</button>
               </div>
 
               <div className="mt-5 grid gap-4 lg:grid-cols-2">
                 {gifts.map((gift) => (
-                  <div key={gift.id} className="overflow-hidden rounded-[1.5rem] border border-[#e1d3cb] bg-white">
+                  <div key={gift.id} className="overflow-hidden rounded-[1.5rem] border border-linha bg-white">
                     <div className="grid gap-4 p-4 sm:grid-cols-[150px_1fr]">
                       <GiftImagePreview gift={gift} />
                       <div className="grid gap-3 sm:grid-cols-2">
@@ -1032,26 +1032,26 @@ export function InvitationEditor({
                         <div className="sm:col-span-2"><Field label="Descrição"><Input value={gift.description} onChange={(value) => setGifts((items) => items.map((item) => item.id === gift.id ? { ...item, description: value } : item))} /></Field></div>
                         <div className="sm:col-span-2"><Field label="Link de sugestão"><Input value={gift.suggestion_url ?? ""} onChange={(value) => setGifts((items) => items.map((item) => item.id === gift.id ? { ...item, suggestion_url: value || null, suggestion_image_url: null } : item))} /></Field></div>
                         <fieldset className="sm:col-span-2">
-                          <legend className="mb-2 text-xs font-bold text-[#806e72]">Tipo de escolha</legend>
+                          <legend className="mb-2 text-xs font-bold text-tinta-suave">Tipo de escolha</legend>
                           <div className="flex flex-wrap gap-2">
-                            <button type="button" disabled={Boolean(giftModeBusy)} aria-pressed={gift.reservation_mode === "multiple"} onClick={() => void changeGiftMode(gift, "multiple")} className={`rounded-full border px-3 py-2 text-xs font-bold disabled:opacity-50 ${gift.reservation_mode === "multiple" ? "border-[#7d1f37] bg-[#7d1f37] text-white" : "border-[#d8c7bd] bg-white text-[#684f55]"}`}>Sugestão aberta · várias escolhas</button>
-                            <button type="button" disabled={Boolean(giftModeBusy)} aria-pressed={gift.reservation_mode !== "multiple"} onClick={() => void changeGiftMode(gift, "single")} className={`rounded-full border px-3 py-2 text-xs font-bold disabled:opacity-50 ${gift.reservation_mode !== "multiple" ? "border-[#7d1f37] bg-[#7d1f37] text-white" : "border-[#d8c7bd] bg-white text-[#684f55]"}`}>Presente único</button>
-                            {giftModeBusy === gift.id && <span className="text-xs text-[#806e72]">Atualizando…</span>}
+                            <button type="button" disabled={Boolean(giftModeBusy)} aria-pressed={gift.reservation_mode === "multiple"} onClick={() => void changeGiftMode(gift, "multiple")} className={`rounded-full border px-3 py-2 text-xs font-bold disabled:opacity-50 ${gift.reservation_mode === "multiple" ? "border-vinho bg-vinho text-white" : "border-linha-forte bg-white text-tinta-media"}`}>Sugestão aberta · várias escolhas</button>
+                            <button type="button" disabled={Boolean(giftModeBusy)} aria-pressed={gift.reservation_mode !== "multiple"} onClick={() => void changeGiftMode(gift, "single")} className={`rounded-full border px-3 py-2 text-xs font-bold disabled:opacity-50 ${gift.reservation_mode !== "multiple" ? "border-vinho bg-vinho text-white" : "border-linha-forte bg-white text-tinta-media"}`}>Presente único</button>
+                            {giftModeBusy === gift.id && <span className="text-xs text-tinta-suave">Atualizando…</span>}
                           </div>
                         </fieldset>
                       </div>
                     </div>
-                    <div className="flex flex-wrap gap-2 border-t border-[#eee4de] px-4 py-3">
-                      <button type="button" onClick={() => void saveGift(gift)} disabled={giftImageBusy === gift.id} className="h-9 rounded-full bg-[#7d1f37] px-4 text-xs font-bold text-white disabled:opacity-50">{giftImageBusy === gift.id ? "Salvando…" : "Salvar"}</button>
-                      <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-[#d8c7bd] px-4 text-xs font-bold"><ImagePlus className="size-3.5" /> Foto manual<input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(event) => void uploadGiftImage(gift, event.target.files?.[0])} /></label>
+                    <div className="flex flex-wrap gap-2 border-t border-linha px-4 py-3">
+                      <button type="button" onClick={() => void saveGift(gift)} disabled={giftImageBusy === gift.id} className="h-9 rounded-full bg-vinho px-4 text-xs font-bold text-white disabled:opacity-50">{giftImageBusy === gift.id ? "Salvando…" : "Salvar"}</button>
+                      <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-linha-forte px-4 text-xs font-bold"><ImagePlus className="size-3.5" /> Foto manual<input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(event) => void uploadGiftImage(gift, event.target.files?.[0])} /></label>
                       {gift.manual_image_url && <button type="button" onClick={() => void removeGiftManualImage(gift)} className="h-9 rounded-full px-3 text-xs font-bold text-red-700">Remover foto manual</button>}
-                      {gift.suggestion_url && <button type="button" onClick={() => void recaptureGiftImage(gift)} disabled={giftImageBusy === gift.id} className="h-9 rounded-full border border-[#d8c7bd] px-4 text-xs font-bold text-[#6b553e]">Recapturar imagem do link</button>}
-                      {gift.reserved && <button type="button" onClick={() => void releaseGift(gift)} className="h-9 rounded-full border border-[#d8c7bd] px-4 text-xs font-bold text-[#6b553e]">Liberar reserva</button>}
+                      {gift.suggestion_url && <button type="button" onClick={() => void recaptureGiftImage(gift)} disabled={giftImageBusy === gift.id} className="h-9 rounded-full border border-linha-forte px-4 text-xs font-bold text-[#6b553e]">Recapturar imagem do link</button>}
+                      {gift.reserved && <button type="button" onClick={() => void releaseGift(gift)} className="h-9 rounded-full border border-linha-forte px-4 text-xs font-bold text-[#6b553e]">Liberar reserva</button>}
                       <button type="button" onClick={() => void deleteGift(gift)} className="ml-auto inline-flex h-9 items-center gap-1 rounded-full px-3 text-xs font-bold text-red-700"><Trash2 className="size-3.5" /> Excluir</button>
                     </div>
                   </div>
                 ))}
-                {gifts.length === 0 && <p className="rounded-2xl border border-dashed border-[#d8c7bd] p-8 text-center text-sm text-[#806e72] lg:col-span-2">Nenhum presente cadastrado.</p>}
+                {gifts.length === 0 && <p className="rounded-2xl border border-dashed border-linha-forte p-8 text-center text-sm text-tinta-suave lg:col-span-2">Nenhum presente cadastrado.</p>}
               </div>
             </div>
           )}
@@ -1065,7 +1065,7 @@ export function InvitationEditor({
                     type="button"
                     disabled={totalGuests === 0}
                     onClick={() => exportAttendancePdf(attendanceExportPayload)}
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-[#d8c7bd] bg-white px-4 text-sm font-bold text-[#684f55] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex h-10 items-center gap-2 rounded-full border border-linha-forte bg-white px-4 text-sm font-bold text-tinta-media disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <FileText className="size-4" /> PDF
                   </button>
@@ -1073,18 +1073,18 @@ export function InvitationEditor({
                     type="button"
                     disabled={totalGuests === 0}
                     onClick={() => exportAttendanceXlsx(attendanceExportPayload)}
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-[#d8c7bd] bg-white px-4 text-sm font-bold text-[#684f55] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex h-10 items-center gap-2 rounded-full border border-linha-forte bg-white px-4 text-sm font-bold text-tinta-media disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <FileSpreadsheet className="size-4" /> XLSX
                   </button>
                 </div>
               </div>
-              <details className="mt-5 rounded-2xl border border-[#e1d3cb] bg-[#faf6f3] p-4 sm:p-5">
-                <summary className="flex cursor-pointer list-none items-center gap-2 font-display text-lg font-bold text-[#351820]">
-                  <span className="grid size-8 place-items-center rounded-full bg-[#7d1f37] text-white"><Plus className="size-4" /></span>
+              <details className="mt-5 rounded-2xl border border-linha bg-papel p-4 sm:p-5">
+                <summary className="flex cursor-pointer list-none items-center gap-2 font-display text-lg font-bold text-tinta">
+                  <span className="grid size-8 place-items-center rounded-full bg-vinho text-white"><Plus className="size-4" /></span>
                   Adicionar convidados manualmente
                 </summary>
-                <p className="mt-2 text-sm leading-6 text-[#806e72]">
+                <p className="mt-2 text-sm leading-6 text-tinta-suave">
                   Use esta opção quando o organizador quiser incluir uma pessoa ou família diretamente na lista. O WhatsApp é opcional.
                 </p>
 
@@ -1107,7 +1107,7 @@ export function InvitationEditor({
 
                 <div className="mt-5 space-y-3">
                   {manualRsvp.attendees.map((attendee, index) => (
-                    <div key={index} className="rounded-2xl border border-[#e4d8d0] bg-white p-3">
+                    <div key={index} className="rounded-2xl border border-linha bg-white p-3">
                       <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end">
                         <Field label={`Convidado ${index + 1}`}>
                           <Input
@@ -1130,7 +1130,7 @@ export function InvitationEditor({
                                 itemIndex === index ? { ...item, category: "adult", age: "" } : item,
                               ),
                             }))}
-                            className={`h-10 rounded-full px-3 text-xs font-bold ${attendee.category === "adult" ? "bg-[#7d1f37] text-white" : "border border-[#d8c7bd] bg-white text-[#684f55]"}`}
+                            className={`h-10 rounded-full px-3 text-xs font-bold ${attendee.category === "adult" ? "bg-vinho text-white" : "border border-linha-forte bg-white text-tinta-media"}`}
                           >
                             Adulto
                           </button>
@@ -1142,7 +1142,7 @@ export function InvitationEditor({
                                 itemIndex === index ? { ...item, category: "child" } : item,
                               ),
                             }))}
-                            className={`h-10 rounded-full px-3 text-xs font-bold ${attendee.category === "child" ? "bg-[#7d1f37] text-white" : "border border-[#d8c7bd] bg-white text-[#684f55]"}`}
+                            className={`h-10 rounded-full px-3 text-xs font-bold ${attendee.category === "child" ? "bg-vinho text-white" : "border border-linha-forte bg-white text-tinta-media"}`}
                           >
                             Criança
                           </button>
@@ -1161,7 +1161,7 @@ export function InvitationEditor({
                         )}
                       </div>
                       {attendee.category === "child" && (
-                        <label className="mt-3 block max-w-[160px] text-sm font-bold text-[#594147]">
+                        <label className="mt-3 block max-w-[160px] text-sm font-bold text-tinta-media">
                           Idade da criança
                           <input
                             type="number"
@@ -1175,7 +1175,7 @@ export function InvitationEditor({
                                 itemIndex === index ? { ...item, age: event.target.value } : item,
                               ),
                             }))}
-                            className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] bg-white px-3 text-sm outline-none focus:border-[#9e6172]"
+                            className="mt-2 h-11 w-full rounded-xl border border-linha-forte bg-white px-3 text-sm outline-none focus:border-vinho-claro"
                           />
                         </label>
                       )}
@@ -1191,7 +1191,7 @@ export function InvitationEditor({
                       ...current,
                       attendees: [...current.attendees, { name: "", category: "adult", age: "" }],
                     }))}
-                    className="inline-flex h-10 items-center gap-2 rounded-full border border-[#d8c7bd] bg-white px-4 text-sm font-bold text-[#684f55] disabled:opacity-50"
+                    className="inline-flex h-10 items-center gap-2 rounded-full border border-linha-forte bg-white px-4 text-sm font-bold text-tinta-media disabled:opacity-50"
                   >
                     <Plus className="size-4" /> Adicionar pessoa
                   </button>
@@ -1199,13 +1199,13 @@ export function InvitationEditor({
                     type="button"
                     disabled={rsvpBusy}
                     onClick={() => void addManualRsvp()}
-                    className="inline-flex h-10 items-center gap-2 rounded-full bg-[#7d1f37] px-4 text-sm font-bold text-white disabled:opacity-50"
+                    className="inline-flex h-10 items-center gap-2 rounded-full bg-vinho px-4 text-sm font-bold text-white disabled:opacity-50"
                   >
                     {rsvpBusy ? <Loader2 className="size-4 animate-spin" /> : <UsersRound className="size-4" />}
                     {rsvpBusy ? "Salvando..." : "Salvar convidados"}
                   </button>
                 </div>
-                {manualRsvpMessage && <p className="mt-3 rounded-xl bg-white px-3 py-2 text-sm font-bold text-[#684f55]">{manualRsvpMessage}</p>}
+                {manualRsvpMessage && <p className="mt-3 rounded-xl bg-white px-3 py-2 text-sm font-bold text-tinta-media">{manualRsvpMessage}</p>}
               </details>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"><Stat label="Confirmações" value={rsvps.length} /><Stat label="Convidados" value={totalGuests} /><Stat label="Adultos" value={adults} /><Stat label="Crianças" value={children} /></div>
@@ -1214,7 +1214,7 @@ export function InvitationEditor({
                 {rsvps.map((rsvp) => {
                   const editing = editingRsvpId === rsvp.id && rsvpDraft;
                   return (
-                    <article key={rsvp.id} className="rounded-2xl border border-[#e1d3cb] bg-white p-4">
+                    <article key={rsvp.id} className="rounded-2xl border border-linha bg-white p-4">
                       {editing ? (
                         <div>
                           <div className="grid gap-3 sm:grid-cols-2">
@@ -1236,24 +1236,24 @@ export function InvitationEditor({
                             {rsvpDraft.attendees.map((attendee, index) => (
                               <div
                                 key={`${rsvp.id}-edit-${index}`}
-                                className="grid gap-2 rounded-xl bg-[#faf6f3] p-3 sm:grid-cols-[1fr_auto_auto_auto] sm:items-center"
+                                className="grid gap-2 rounded-xl bg-papel p-3 sm:grid-cols-[1fr_auto_auto_auto] sm:items-center"
                               >
                                 <input
                                   value={attendee.name}
                                   onChange={(event) => updateRsvpDraftAttendee(index, { name: event.target.value })}
-                                  className="h-10 rounded-xl border border-[#d8c7bd] bg-white px-3 text-sm outline-none focus:border-[#9e6172]"
+                                  className="h-10 rounded-xl border border-linha-forte bg-white px-3 text-sm outline-none focus:border-vinho-claro"
                                 />
                                 <button
                                   type="button"
                                   onClick={() => updateRsvpDraftAttendee(index, { category: "adult", age: null })}
-                                  className={`h-9 rounded-full px-3 text-xs font-bold ${attendee.category === "adult" ? "bg-[#7d1f37] text-white" : "border border-[#d8c7bd] bg-white text-[#684f55]"}`}
+                                  className={`h-9 rounded-full px-3 text-xs font-bold ${attendee.category === "adult" ? "bg-vinho text-white" : "border border-linha-forte bg-white text-tinta-media"}`}
                                 >
                                   Adulto
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => updateRsvpDraftAttendee(index, { category: "child" })}
-                                  className={`h-9 rounded-full px-3 text-xs font-bold ${attendee.category === "child" ? "bg-[#7d1f37] text-white" : "border border-[#d8c7bd] bg-white text-[#684f55]"}`}
+                                  className={`h-9 rounded-full px-3 text-xs font-bold ${attendee.category === "child" ? "bg-vinho text-white" : "border border-linha-forte bg-white text-tinta-media"}`}
                                 >
                                   Criança
                                 </button>
@@ -1266,7 +1266,7 @@ export function InvitationEditor({
                                   <Trash2 className="size-3.5" /> Excluir
                                 </button>
                                 {attendee.category === "child" && (
-                                  <label className="sm:col-span-4 flex flex-wrap items-center gap-2 text-xs font-bold text-[#806e72]">
+                                  <label className="sm:col-span-4 flex flex-wrap items-center gap-2 text-xs font-bold text-tinta-suave">
                                     Idade da criança
                                     <input
                                       type="number"
@@ -1276,7 +1276,7 @@ export function InvitationEditor({
                                       onChange={(event) => updateRsvpDraftAttendee(index, {
                                         age: event.target.value === "" ? null : Number(event.target.value),
                                       })}
-                                      className="h-9 w-24 rounded-xl border border-[#d8c7bd] bg-white px-3 text-[#351820] outline-none focus:border-[#9e6172]"
+                                      className="h-9 w-24 rounded-xl border border-linha-forte bg-white px-3 text-tinta outline-none focus:border-vinho-claro"
                                       required
                                     />
                                     <span className="font-normal">0 = menor de 1 ano</span>
@@ -1286,12 +1286,12 @@ export function InvitationEditor({
                             ))}
                           </div>
 
-                          <div className="mt-4 flex flex-wrap gap-2 border-t border-[#eee4de] pt-4">
+                          <div className="mt-4 flex flex-wrap gap-2 border-t border-linha pt-4">
                             <button
                               type="button"
                               disabled={rsvpBusy || rsvpDraft.attendees.length >= 20}
                               onClick={addRsvpDraftAttendee}
-                              className="inline-flex h-9 items-center gap-1 rounded-full border border-[#d8c7bd] bg-white px-3 text-xs font-bold text-[#684f55] disabled:opacity-50"
+                              className="inline-flex h-9 items-center gap-1 rounded-full border border-linha-forte bg-white px-3 text-xs font-bold text-tinta-media disabled:opacity-50"
                             >
                               <Plus className="size-3.5" /> Adicionar pessoa à família
                             </button>
@@ -1299,7 +1299,7 @@ export function InvitationEditor({
                               type="button"
                               disabled={rsvpBusy}
                               onClick={() => void saveRsvpEdit(rsvp.id)}
-                              className="h-9 rounded-full bg-[#7d1f37] px-4 text-xs font-bold text-white disabled:opacity-50"
+                              className="h-9 rounded-full bg-vinho px-4 text-xs font-bold text-white disabled:opacity-50"
                             >
                               {rsvpBusy ? "Salvando…" : "Salvar alterações"}
                             </button>
@@ -1307,7 +1307,7 @@ export function InvitationEditor({
                               type="button"
                               disabled={rsvpBusy}
                               onClick={cancelRsvpEdit}
-                              className="h-9 rounded-full border border-[#d8c7bd] bg-white px-4 text-xs font-bold text-[#684f55]"
+                              className="h-9 rounded-full border border-linha-forte bg-white px-4 text-xs font-bold text-tinta-media"
                             >
                               Cancelar
                             </button>
@@ -1326,13 +1326,13 @@ export function InvitationEditor({
                           <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
                               <p className="font-bold">{rsvp.contact_name}</p>
-                              <p className="mt-1 text-xs text-[#806e72]">{rsvp.whatsapp || "Sem contato"}</p>
+                              <p className="mt-1 text-xs text-tinta-suave">{rsvp.whatsapp || "Sem contato"}</p>
                             </div>
                             <div className="flex flex-wrap gap-2">
                               <button
                                 type="button"
                                 onClick={() => startRsvpEdit(rsvp)}
-                                className="inline-flex h-9 items-center gap-1 rounded-full border border-[#d8c7bd] bg-white px-3 text-xs font-bold text-[#684f55]"
+                                className="inline-flex h-9 items-center gap-1 rounded-full border border-linha-forte bg-white px-3 text-xs font-bold text-tinta-media"
                               >
                                 <Pencil className="size-3.5" /> Editar
                               </button>
@@ -1350,7 +1350,7 @@ export function InvitationEditor({
                                   });
                                   setMessage("");
                                 }}
-                                className="inline-flex h-9 items-center gap-1 rounded-full border border-[#d8c7bd] bg-white px-3 text-xs font-bold text-[#684f55]"
+                                className="inline-flex h-9 items-center gap-1 rounded-full border border-linha-forte bg-white px-3 text-xs font-bold text-tinta-media"
                               >
                                 <Plus className="size-3.5" /> Adicionar pessoa
                               </button>
@@ -1368,7 +1368,7 @@ export function InvitationEditor({
                             {rsvp.attendees.map((attendee, index) => (
                               <span
                                 key={`${rsvp.id}-${index}`}
-                                className="inline-flex items-center gap-2 rounded-full bg-[#f5ece7] px-3 py-1 text-xs font-bold text-[#684f55]"
+                                className="inline-flex items-center gap-2 rounded-full bg-rosado px-3 py-1 text-xs font-bold text-tinta-media"
                               >
                                 {attendee.name} • {attendee.category === "child" ? "Criança" : "Adulto"}
                                 <button
@@ -1388,17 +1388,17 @@ export function InvitationEditor({
                     </article>
                   );
                 })}
-                {rsvps.length === 0 && <p className="text-sm text-[#806e72]">Ainda não há confirmações.</p>}
+                {rsvps.length === 0 && <p className="text-sm text-tinta-suave">Ainda não há confirmações.</p>}
               </div>
               <h3 className="mt-7 font-display text-xl font-bold">Reservas de presentes</h3>
-              <div className="mt-3 space-y-2">{reservations.map((reservation) => { const giftName = gifts.find((gift) => gift.id === reservation.gift_id)?.name ?? "Presente"; return <div key={reservation.id} className="rounded-xl bg-[#faf6f3] px-4 py-3 text-sm"><strong>{giftName}</strong> — {reservation.guest_name}{reservation.guest_contact ? ` • ${reservation.guest_contact}` : ""}</div>; })}{reservations.length === 0 && <p className="text-sm text-[#806e72]">Nenhuma reserva até agora.</p>}</div>
+              <div className="mt-3 space-y-2">{reservations.map((reservation) => { const giftName = gifts.find((gift) => gift.id === reservation.gift_id)?.name ?? "Presente"; return <div key={reservation.id} className="rounded-xl bg-papel px-4 py-3 text-sm"><strong>{giftName}</strong> — {reservation.guest_name}{reservation.guest_contact ? ` • ${reservation.guest_contact}` : ""}</div>; })}{reservations.length === 0 && <p className="text-sm text-tinta-suave">Nenhuma reserva até agora.</p>}</div>
             </div>
           )}
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#eee3dc] pt-5">
-            <button type="button" onClick={() => void saveInvitation()} disabled={saving} className="inline-flex h-11 items-center gap-2 rounded-full border border-[#d8c7bd] bg-white px-5 font-bold text-[#684f55] disabled:opacity-50">{saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} Salvar alterações</button>
-            <button type="button" onClick={() => void publishOrUnpublish()} disabled={saving} className="inline-flex h-11 items-center gap-2 rounded-full bg-[#7d1f37] px-5 text-sm font-bold text-white disabled:opacity-50">{saving ? <Loader2 className="size-4 animate-spin" /> : null}{saving ? "Aguarde..." : invitation.status === "published" ? "Voltar para rascunho" : publishRequiresPayment ? `Publicar convite (${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(Number(invitation.billing_amount))})` : "Publicar convite agora"}</button>
-            {message && <span className="text-sm font-bold text-[#7c686d]">{message}</span>}
+          <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-linha pt-5">
+            <button type="button" onClick={() => void saveInvitation()} disabled={saving} className="inline-flex h-11 items-center gap-2 rounded-full border border-linha-forte bg-white px-5 font-bold text-tinta-media disabled:opacity-50">{saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} Salvar alterações</button>
+            <button type="button" onClick={() => void publishOrUnpublish()} disabled={saving} className="inline-flex h-11 items-center gap-2 rounded-full bg-vinho px-5 text-sm font-bold text-white disabled:opacity-50">{saving ? <Loader2 className="size-4 animate-spin" /> : null}{saving ? "Aguarde..." : invitation.status === "published" ? "Voltar para rascunho" : publishRequiresPayment ? `Publicar convite (${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(Number(invitation.billing_amount))})` : "Publicar convite agora"}</button>
+            {message && <span className="text-sm font-bold text-tinta-suave">{message}</span>}
           </div>
           {showBilling && (
             <InvitationBillingModal
@@ -1427,7 +1427,7 @@ function MiniPreview({ invitation }: { invitation: Invitation }) {
   } as CSSProperties;
 
   return (
-    <div style={style} className="overflow-hidden rounded-[1.7rem] border border-[var(--p-border)] bg-[var(--p-panel)]">
+    <div style={style} className="convite-tipografia overflow-hidden rounded-[1.7rem] border border-[var(--p-border)] bg-[var(--p-panel)]">
       <div className="relative aspect-[4/3] overflow-hidden bg-[var(--p-soft)] sm:aspect-[16/8]">
         {invitation.hero_image_url ? <img src={invitation.hero_image_url} alt="" className="h-full w-full object-cover" style={heroImageStyle(invitation)} /> : <div className="grid h-full place-items-center text-5xl">{eventTypeMeta(eventTypeFor(invitation)).emoji}</div>}
       </div>
@@ -1456,7 +1456,7 @@ function GiftImagePreview({ gift }: { gift: GiftItem }) {
   const failed = Boolean(src) && failedSrc === src;
 
   return (
-    <div className="relative overflow-hidden rounded-xl bg-[#f6eee9]">
+    <div className="relative overflow-hidden rounded-xl bg-rosado">
       {src && !failed ? (
         <img
           key={gift.manual_image_url ?? storedSuggestionImage ?? gift.suggestion_url ?? gift.id}
@@ -1466,7 +1466,7 @@ function GiftImagePreview({ gift }: { gift: GiftItem }) {
           onError={() => setFailedSrc(src)}
         />
       ) : <div className="grid h-40 place-items-center text-3xl">🎁</div>}
-      <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-1 text-[10px] font-bold text-[#765f65]">
+      <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-1 text-[10px] font-bold text-tinta-suave">
         {gift.manual_image_url
           ? "Foto manual"
           : storedSuggestionImage && !failed
@@ -1489,34 +1489,34 @@ function heroImageStyle(invitation: Pick<Invitation, "hero_image_zoom" | "hero_i
 function RangeControl({ icon, label, value, min, max, step, valueLabel, disabled, onChange }: { icon: React.ReactNode; label: string; value: number; min: number; max: number; step: number; valueLabel: string; disabled?: boolean; onChange: (value: number) => void }) {
   return (
     <label className={`block ${disabled ? "opacity-45" : ""}`}>
-      <span className="flex items-center justify-between gap-3 text-sm font-bold text-[#594147]"><span className="inline-flex items-center gap-2">{icon}{label}</span><span className="text-xs text-[#907d82]">{valueLabel}</span></span>
-      <input type="range" min={min} max={max} step={step} value={value} disabled={disabled} onChange={(event) => onChange(Number(event.target.value))} className="mt-3 w-full accent-[#7d1f37]" />
+      <span className="flex items-center justify-between gap-3 text-sm font-bold text-tinta-media"><span className="inline-flex items-center gap-2">{icon}{label}</span><span className="text-xs text-tinta-suave">{valueLabel}</span></span>
+      <input type="range" min={min} max={max} step={step} value={value} disabled={disabled} onChange={(event) => onChange(Number(event.target.value))} className="mt-3 w-full accent-vinho" />
     </label>
   );
 }
 
 function SectionTitle({ title, description }: { title: string; description: string }) {
-  return <div><h2 className="font-display text-2xl font-bold text-[#351820]">{title}</h2><p className="mt-1 max-w-3xl text-sm leading-6 text-[#806e72]">{description}</p></div>;
+  return <div><h2 className="font-display text-2xl font-bold text-tinta">{title}</h2><p className="mt-1 max-w-3xl text-sm leading-6 text-tinta-suave">{description}</p></div>;
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label className="block text-sm font-bold text-[#594147]">{label}<div className="mt-2">{children}</div></label>;
+  return <label className="block text-sm font-bold text-tinta-media">{label}<div className="mt-2">{children}</div></label>;
 }
 
 function Input({ value, onChange, type = "text", placeholder = "" }: { value: string; onChange: (value: string) => void; type?: string; placeholder?: string }) {
-  return <input type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="h-11 w-full rounded-xl border border-[#d8c7bd] bg-white px-3 text-sm outline-none focus:border-[#9e6172] focus:ring-2 focus:ring-[#9e6172]/10" />;
+  return <input type={type} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} className="h-11 w-full rounded-xl border border-linha-forte bg-white px-3 text-sm outline-none focus:border-vinho-claro focus:ring-2 focus:ring-vinho-claro/10" />;
 }
 
 function TextArea({ value, onChange }: { value: string; onChange: (value: string) => void }) {
-  return <textarea value={value} onChange={(event) => onChange(event.target.value)} rows={4} className="w-full rounded-xl border border-[#d8c7bd] bg-white px-3 py-3 text-sm leading-6 outline-none focus:border-[#9e6172]" />;
+  return <textarea value={value} onChange={(event) => onChange(event.target.value)} rows={4} className="w-full rounded-xl border border-linha-forte bg-white px-3 py-3 text-sm leading-6 outline-none focus:border-vinho-claro" />;
 }
 
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (value: boolean) => void }) {
-  return <label className="flex items-center justify-between gap-3 rounded-xl border border-[#e1d3cb] bg-white px-4 py-3 text-sm font-bold"><span>{label}</span><input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="size-5 accent-[#7d1f37]" /></label>;
+  return <label className="flex items-center justify-between gap-3 rounded-xl border border-linha bg-white px-4 py-3 text-sm font-bold"><span>{label}</span><input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="size-5 accent-vinho" /></label>;
 }
 
 function Stat({ label, value }: { label: string; value: number }) {
-  return <div className="rounded-2xl bg-[#faf6f3] p-4"><p className="text-xs font-bold uppercase tracking-[.1em] text-[#987f85]">{label}</p><p className="mt-2 font-display text-3xl font-bold">{value}</p></div>;
+  return <div className="rounded-2xl bg-papel p-4"><p className="text-xs font-bold text-tinta-suave">{label}</p><p className="mt-2 font-display text-3xl font-bold">{value}</p></div>;
 }
 
 function safeExtension(contentType: string, filename: string) {

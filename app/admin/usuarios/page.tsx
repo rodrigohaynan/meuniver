@@ -64,34 +64,34 @@ export default async function AdminUsersPage({
   return (
     <div>
       <div className="mb-6">
-        <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9a7438]">Administração</p>
+        <p className="text-xs font-bold text-ouro">Administração</p>
         <h1 className="mt-2 font-display text-4xl font-bold">Usuários</h1>
-        <p className="mt-2 text-[#806e72]">Encontre contas, consulte os convites de cada usuário e gerencie cadastros.</p>
+        <p className="mt-2 text-tinta-suave">Encontre contas, consulte os convites de cada usuário e gerencie cadastros.</p>
       </div>
 
-      <form action="/admin/usuarios" method="GET" className="grid gap-3 rounded-[1.5rem] border border-[#e3d6cf] bg-white p-4 shadow-sm sm:grid-cols-[minmax(0,1fr)_185px_auto] sm:items-end">
-        <label className="min-w-0 text-sm font-bold text-[#594147]">
+      <form action="/admin/usuarios" method="GET" className="grid gap-3 rounded-[1.5rem] border border-linha bg-white p-4 shadow-sm sm:grid-cols-[minmax(0,1fr)_185px_auto] sm:items-end">
+        <label className="min-w-0 text-sm font-bold text-tinta-media">
           Buscar por nome ou e-mail
-          <span className="mt-2 flex h-11 items-center gap-2 rounded-xl border border-[#d8c7bd] bg-white px-3 focus-within:border-[#9e6172]">
-            <Search className="size-4 shrink-0 text-[#8b767b]" />
+          <span className="mt-2 flex h-11 items-center gap-2 rounded-xl border border-linha-forte bg-white px-3 focus-within:border-vinho-claro">
+            <Search className="size-4 shrink-0 text-tinta-suave" />
             <input name="busca" type="search" defaultValue={search} maxLength={80} placeholder="Nome ou e-mail da conta" className="min-w-0 w-full bg-transparent text-sm font-normal outline-none" />
           </span>
         </label>
-        <label className="text-sm font-bold text-[#594147]">
+        <label className="text-sm font-bold text-tinta-media">
           Ordenar
-          <select name="ordem" defaultValue={sort} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] bg-white px-3 text-sm font-normal">
+          <select name="ordem" defaultValue={sort} className="mt-2 h-11 w-full rounded-xl border border-linha-forte bg-white px-3 text-sm font-normal">
             <option value="recentes">Mais recentes</option>
             <option value="antigos">Mais antigos</option>
             <option value="nome">Nome (A–Z)</option>
           </select>
         </label>
         <div className="flex items-center gap-2">
-          <button type="submit" className="h-11 rounded-full bg-[#7d1f37] px-5 text-sm font-bold text-white">Buscar</button>
-          <Link href="/admin/usuarios" className="rounded-full border border-[#d8c7bd] px-4 py-3 text-xs font-bold text-[#684f55]">Limpar</Link>
+          <button type="submit" className="h-11 rounded-full bg-vinho px-5 text-sm font-bold text-white">Buscar</button>
+          <Link href="/admin/usuarios" className="rounded-full border border-linha-forte px-4 py-3 text-xs font-bold text-tinta-media">Limpar</Link>
         </div>
       </form>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-[#806e72]">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-sm text-tinta-suave">
         <span className="inline-flex items-center gap-2"><UsersRound className="size-4" /> {total} usuário(s) {search && "encontrado(s)"}</span>
         <span>Exibindo {users.length ? (page - 1) * ADMIN_LIST_PAGE_SIZE + 1 : 0}–{Math.min(page * ADMIN_LIST_PAGE_SIZE, total)} de {total}</span>
       </div>
@@ -99,10 +99,10 @@ export default async function AdminUsersPage({
       <AdminUsersManager users={users} currentAdminId={currentAdmin.id} />
 
       {totalPages > 1 && (
-        <nav aria-label="Páginas de usuários" className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm font-bold text-[#684f55]">
-          {page > 1 ? <Link href={pageUrl(page - 1)} className="rounded-full border border-[#d8c7bd] bg-white px-4 py-2">← Anterior</Link> : <span />}
+        <nav aria-label="Páginas de usuários" className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm font-bold text-tinta-media">
+          {page > 1 ? <Link href={pageUrl(page - 1)} className="rounded-full border border-linha-forte bg-white px-4 py-2">← Anterior</Link> : <span />}
           <span>Página {page} de {totalPages}</span>
-          {page < totalPages ? <Link href={pageUrl(page + 1)} className="rounded-full border border-[#d8c7bd] bg-white px-4 py-2">Próxima →</Link> : <span />}
+          {page < totalPages ? <Link href={pageUrl(page + 1)} className="rounded-full border border-linha-forte bg-white px-4 py-2">Próxima →</Link> : <span />}
         </nav>
       )}
     </div>

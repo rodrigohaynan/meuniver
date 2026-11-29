@@ -525,7 +525,7 @@ export function PublicRsvpForm({ invitation }: { invitation: Invitation }) {
             {attendees.length > 1 && <button type="button" onClick={() => setAttendees((items) => items.slice(0, -1))} className="h-10 rounded-full px-4 text-sm font-bold text-red-700">Remover última</button>}
           </div>
 
-          {message && <p className="mt-4 rounded-xl bg-[#fff6f1] px-4 py-3 text-sm font-bold text-[var(--i-text)]">{message}</p>}
+          {message && <p className="mt-4 rounded-xl bg-papel-claro px-4 py-3 text-sm font-bold text-[var(--i-text)]">{message}</p>}
 
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">
             <button disabled={submitting} className="h-11 rounded-full bg-[var(--i-accent)] px-6 font-bold text-white disabled:opacity-60">{submitting ? "Verificando nomes…" : "Confirmar presença"}</button>
@@ -539,19 +539,19 @@ export function PublicRsvpForm({ invitation }: { invitation: Invitation }) {
           <div className="text-center">
             <span className="mx-auto grid size-14 place-items-center rounded-full bg-emerald-100 text-emerald-700"><CheckCircle2 className="size-7" /></span>
             <h3 className="mt-4 font-display text-3xl font-bold">Presença confirmada!</h3>
-            <p className="mt-2 text-sm leading-6 text-[#806e72]">{addedCount === 1 ? "1 pessoa foi adicionada à lista." : `${addedCount} pessoas foram adicionadas à lista.`} Se este responsável já tinha uma confirmação anterior, os nomes já existentes não foram duplicados.</p>
-            <div className="mt-6 rounded-2xl bg-[#fff6f1] p-5 text-left">
+            <p className="mt-2 text-sm leading-6 text-tinta-suave">{addedCount === 1 ? "1 pessoa foi adicionada à lista." : `${addedCount} pessoas foram adicionadas à lista.`} Se este responsável já tinha uma confirmação anterior, os nomes já existentes não foram duplicados.</p>
+            <div className="mt-6 rounded-2xl bg-papel-claro p-5 text-left">
               {viewerLoggedIn ? (
                 <>
-                  <p className="font-bold text-[#5d313e]">Está gostando da Convidata? Indique para alguém.</p>
-                  <p className="mt-1 text-sm leading-6 text-[#76666a]">Compartilhe com alguém que também queira criar convites e organizar confirmações de forma prática.</p>
-                  <button type="button" onClick={() => void shareConvidata()} className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#7d1f37] px-5 font-bold text-white">Compartilhar Convidata</button>
+                  <p className="font-bold text-vinho-escuro">Está gostando da Convidata? Indique para alguém.</p>
+                  <p className="mt-1 text-sm leading-6 text-tinta-suave">Compartilhe com alguém que também queira criar convites e organizar confirmações de forma prática.</p>
+                  <button type="button" onClick={() => void shareConvidata()} className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-vinho px-5 font-bold text-white">Compartilhar Convidata</button>
                 </>
               ) : (
                 <>
-                  <p className="font-bold text-[#5d313e]">Gostou da Convidata?</p>
-                  <p className="mt-1 text-sm leading-6 text-[#76666a]">Que tal criar o seu também? Cadastre-se gratuitamente e tenha tudo em um só lugar para criar convites especiais, acompanhar confirmações e organizar cada detalhe.</p>
-                  <a href="/entrar?modo=cadastro&origem=confirmacao" className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#7d1f37] px-5 font-bold text-white">Criar minha conta</a>
+                  <p className="font-bold text-vinho-escuro">Gostou da Convidata?</p>
+                  <p className="mt-1 text-sm leading-6 text-tinta-suave">Que tal criar o seu também? Cadastre-se gratuitamente e tenha tudo em um só lugar para criar convites especiais, acompanhar confirmações e organizar cada detalhe.</p>
+                  <a href="/entrar?modo=cadastro&origem=confirmacao" className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-full bg-vinho px-5 font-bold text-white">Criar minha conta</a>
                 </>
               )}
             </div>
@@ -564,18 +564,18 @@ export function PublicRsvpForm({ invitation }: { invitation: Invitation }) {
           {!declineDone ? (
             <form onSubmit={submitDecline}>
               <h3 className="font-display text-2xl font-bold">Não poderei comparecer</h3>
-              <p className="mt-2 text-sm leading-6 text-[#806e72]">Avise o organizador para que ele possa se planejar.</p>
-              <label className="mt-5 block text-sm font-bold">Seu nome<input value={declineName} onChange={(event) => setDeclineName(sanitizeName(event.target.value))} required minLength={2} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" /></label>
-              <label className="mt-4 block text-sm font-bold">WhatsApp<input value={declineWhatsapp} onChange={(event) => setDeclineWhatsapp(formatWhatsapp(event.target.value))} placeholder="(67) 99999-9999" inputMode="tel" maxLength={15} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3 outline-none" /></label>
+              <p className="mt-2 text-sm leading-6 text-tinta-suave">Avise o organizador para que ele possa se planejar.</p>
+              <label className="mt-5 block text-sm font-bold">Seu nome<input value={declineName} onChange={(event) => setDeclineName(sanitizeName(event.target.value))} required minLength={2} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" /></label>
+              <label className="mt-4 block text-sm font-bold">WhatsApp<input value={declineWhatsapp} onChange={(event) => setDeclineWhatsapp(formatWhatsapp(event.target.value))} placeholder="(67) 99999-9999" inputMode="tel" maxLength={15} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3 outline-none" /></label>
               {declineMessage && <p className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{declineMessage}</p>}
-              <button disabled={declineBusy} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#7d1f37] px-5 font-bold text-white disabled:opacity-60">{declineBusy && <Loader2 className="size-4 animate-spin" />} Enviar resposta</button>
+              <button disabled={declineBusy} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-vinho px-5 font-bold text-white disabled:opacity-60">{declineBusy && <Loader2 className="size-4 animate-spin" />} Enviar resposta</button>
             </form>
           ) : (
             <div className="text-center">
-              <span className="mx-auto grid size-14 place-items-center rounded-full bg-[#f4e7e0] text-[#7d1f37]"><CheckCircle2 className="size-7" /></span>
+              <span className="mx-auto grid size-14 place-items-center rounded-full bg-rosado text-vinho"><CheckCircle2 className="size-7" /></span>
               <h3 className="mt-4 font-display text-2xl font-bold">Resposta enviada</h3>
-              <p className="mt-2 text-sm leading-6 text-[#806e72]">O organizador foi informado de que você não poderá comparecer.</p>
-              {pixGiftAvailable && <button type="button" onClick={openPixGift} className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#7d1f37] px-5 font-bold text-white"><CircleDollarSign className="size-4" /> Enviar presente em PIX</button>}
+              <p className="mt-2 text-sm leading-6 text-tinta-suave">O organizador foi informado de que você não poderá comparecer.</p>
+              {pixGiftAvailable && <button type="button" onClick={openPixGift} className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-vinho px-5 font-bold text-white"><CircleDollarSign className="size-4" /> Enviar presente em PIX</button>}
             </div>
           )}
         </Modal>
@@ -586,26 +586,26 @@ export function PublicRsvpForm({ invitation }: { invitation: Invitation }) {
           {!pixData ? (
             <form onSubmit={createPixGift}>
               <h3 className="font-display text-2xl font-bold">Enviar presente em PIX</h3>
-              <p className="mt-2 text-sm leading-6 text-[#806e72]">O pagamento é processado pelo Mercado Pago.</p>
+              <p className="mt-2 text-sm leading-6 text-tinta-suave">O pagamento é processado pelo Mercado Pago.</p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <label className="text-sm font-bold">Nome<input value={pixGuestName} onChange={(event) => setPixGuestName(sanitizeName(event.target.value))} required className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3" /></label>
-                <label className="text-sm font-bold">E-mail<input type="email" value={pixGuestEmail} onChange={(event) => setPixGuestEmail(event.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3" /></label>
-                <label className="text-sm font-bold">WhatsApp<input value={pixGuestWhatsapp} onChange={(event) => setPixGuestWhatsapp(formatWhatsapp(event.target.value))} className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3" /></label>
-                <label className="text-sm font-bold">CPF<input value={pixCpf} onChange={(event) => setPixCpf(formatCpf(event.target.value))} required inputMode="numeric" className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3" /></label>
-                <label className="text-sm font-bold sm:col-span-2">Valor (R$)<input type="number" min={5} max={10000} step="0.01" value={pixAmount} onChange={(event) => setPixAmount(event.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-[#d8c7bd] px-3" /></label>
+                <label className="text-sm font-bold">Nome<input value={pixGuestName} onChange={(event) => setPixGuestName(sanitizeName(event.target.value))} required className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3" /></label>
+                <label className="text-sm font-bold">E-mail<input type="email" value={pixGuestEmail} onChange={(event) => setPixGuestEmail(event.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3" /></label>
+                <label className="text-sm font-bold">WhatsApp<input value={pixGuestWhatsapp} onChange={(event) => setPixGuestWhatsapp(formatWhatsapp(event.target.value))} className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3" /></label>
+                <label className="text-sm font-bold">CPF<input value={pixCpf} onChange={(event) => setPixCpf(formatCpf(event.target.value))} required inputMode="numeric" className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3" /></label>
+                <label className="text-sm font-bold sm:col-span-2">Valor (R$)<input type="number" min={5} max={10000} step="0.01" value={pixAmount} onChange={(event) => setPixAmount(event.target.value)} required className="mt-2 h-11 w-full rounded-xl border border-linha-forte px-3" /></label>
               </div>
               <PixFeeNote amount={Number(pixAmount)} config={pixFeeConfig} />
               {pixError && <p className="mt-4 rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{pixError}</p>}
-              <button disabled={pixBusy} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#7d1f37] px-5 font-bold text-white disabled:opacity-60">{pixBusy && <Loader2 className="size-4 animate-spin" />} Gerar PIX</button>
+              <button disabled={pixBusy} className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-vinho px-5 font-bold text-white disabled:opacity-60">{pixBusy && <Loader2 className="size-4 animate-spin" />} Gerar PIX</button>
             </form>
           ) : (
             <div className="text-center">
-              <CircleDollarSign className="mx-auto size-10 text-[#7d1f37]" />
+              <CircleDollarSign className="mx-auto size-10 text-vinho" />
               <h3 className="mt-3 font-display text-2xl font-bold">{pixApproved ? "Pagamento confirmado" : "PIX gerado"}</h3>
-              <p className="mt-2 text-sm text-[#806e72]">Valor: {formatCurrency(pixData.amount)}{pixData.total && pixData.total > pixData.amount ? ` • total do PIX ${formatCurrency(pixData.total)} (inclui taxa de serviço)` : ""}</p>
-              {pixData.qrCodeBase64 && <img src={`data:image/png;base64,${pixData.qrCodeBase64}`} alt="QR Code PIX" className="mx-auto mt-5 size-56 rounded-xl border border-[#eaded8] bg-white p-2" />}
-              {pixData.qrCode && <button type="button" onClick={() => void copyPixCode()} className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-[#d8c7bd] px-5 font-bold text-[#684f55]"><Clipboard className="size-4" /> {pixCopied ? "Copiado" : "Copiar código PIX"}</button>}
-              {pixData.ticketUrl && <a href={pixData.ticketUrl} target="_blank" rel="noreferrer" className="mt-3 block text-sm font-bold text-[#7d1f37]">Abrir pagamento</a>}
+              <p className="mt-2 text-sm text-tinta-suave">Valor: {formatCurrency(pixData.amount)}{pixData.total && pixData.total > pixData.amount ? ` • total do PIX ${formatCurrency(pixData.total)} (inclui taxa de serviço)` : ""}</p>
+              {pixData.qrCodeBase64 && <img src={`data:image/png;base64,${pixData.qrCodeBase64}`} alt="QR Code PIX" className="mx-auto mt-5 size-56 rounded-xl border border-linha bg-white p-2" />}
+              {pixData.qrCode && <button type="button" onClick={() => void copyPixCode()} className="mt-4 inline-flex h-11 items-center gap-2 rounded-full border border-linha-forte px-5 font-bold text-tinta-media"><Clipboard className="size-4" /> {pixCopied ? "Copiado" : "Copiar código PIX"}</button>}
+              {pixData.ticketUrl && <a href={pixData.ticketUrl} target="_blank" rel="noreferrer" className="mt-3 block text-sm font-bold text-vinho">Abrir pagamento</a>}
               {pixError && <p className="mt-4 text-sm text-red-700">{pixError}</p>}
             </div>
           )}
@@ -622,8 +622,8 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 function Modal({ onClose, children, wide = false }: { onClose: () => void; children: ReactNode; wide?: boolean }) {
   return (
     <div className="fixed inset-0 z-[9999] grid place-items-center overflow-y-auto bg-black/55 p-4">
-      <div className={`relative w-full ${wide ? "max-w-xl" : "max-w-md"} max-h-[calc(100dvh-32px)] overflow-y-auto rounded-[1.8rem] bg-white p-6 text-[#351820] shadow-2xl sm:p-7`}>
-        <button type="button" onClick={onClose} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-[#f7efeb] text-[#806e72]" aria-label="Fechar"><X className="size-4" /></button>
+      <div className={`relative w-full ${wide ? "max-w-xl" : "max-w-md"} max-h-[calc(100dvh-32px)] overflow-y-auto rounded-[1.8rem] bg-white p-6 text-tinta shadow-2xl sm:p-7`}>
+        <button type="button" onClick={onClose} className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-rosado text-tinta-suave" aria-label="Fechar"><X className="size-4" /></button>
         {children}
       </div>
     </div>

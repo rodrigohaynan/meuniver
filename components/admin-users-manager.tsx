@@ -69,8 +69,8 @@ export function AdminUsersManager({ users, currentAdminId }: { users: AdminUserR
 
   return (
     <div>
-      <details className="rounded-[1.5rem] border border-[#e3d6cf] bg-white p-5 shadow-sm">
-        <summary className="flex cursor-pointer list-none items-center gap-2 font-display text-xl font-bold"><Plus className="size-5 text-[#7d1f37]" /> Criar usuário</summary>
+      <details className="rounded-[1.5rem] border border-linha bg-white p-5 shadow-sm">
+        <summary className="flex cursor-pointer list-none items-center gap-2 font-display text-xl font-bold"><Plus className="size-5 text-vinho" /> Criar usuário</summary>
         <form onSubmit={createUser} className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Field label="Nome completo"><input name="fullName" required className="input-admin" /></Field>
           <Field label="E-mail"><input name="email" type="email" required className="input-admin" /></Field>
@@ -78,39 +78,39 @@ export function AdminUsersManager({ users, currentAdminId }: { users: AdminUserR
           <Field label="WhatsApp"><input name="whatsapp" className="input-admin" /></Field>
           <Field label="UF"><input name="state" maxLength={2} className="input-admin" /></Field>
           <Field label="Cidade"><input name="city" className="input-admin" /></Field>
-          <div className="sm:col-span-2 lg:col-span-3"><button disabled={busy === "create"} className="inline-flex h-11 items-center gap-2 rounded-full bg-[#7d1f37] px-5 font-bold text-white disabled:opacity-50">{busy === "create" ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />} Criar conta</button></div>
+          <div className="sm:col-span-2 lg:col-span-3"><button disabled={busy === "create"} className="inline-flex h-11 items-center gap-2 rounded-full bg-vinho px-5 font-bold text-white disabled:opacity-50">{busy === "create" ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />} Criar conta</button></div>
         </form>
       </details>
 
-      {message && <p className="mt-4 rounded-xl bg-[#f5ece7] px-4 py-3 text-sm font-bold text-[#684f55]">{message}</p>}
+      {message && <p className="mt-4 rounded-xl bg-rosado px-4 py-3 text-sm font-bold text-tinta-media">{message}</p>}
 
       <div className="mt-5 space-y-3">
         {users.map((user) => (
-          <article key={user.id} className="overflow-hidden rounded-[1.5rem] border border-[#e3d6cf] bg-white shadow-sm">
+          <article key={user.id} className="overflow-hidden rounded-[1.5rem] border border-linha bg-white shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6">
               <div className="flex min-w-0 flex-1 items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f5ece7] text-[#7d1f37]"><UserRound className="size-4" /></span>
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-rosado text-vinho"><UserRound className="size-4" /></span>
                 <div className="min-w-0">
-                  <p className="truncate font-bold text-[#351820]">{user.full_name || "Sem nome"}</p>
-                  <p className="truncate text-sm text-[#806e72]">{user.email}</p>
+                  <p className="truncate font-bold text-tinta">{user.full_name || "Sem nome"}</p>
+                  <p className="truncate text-sm text-tinta-suave">{user.email}</p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
                 <Link
                   href={`/admin/convites?usuario=${encodeURIComponent(user.id)}`}
                   aria-label={`Ver ${user.invitations} convites de ${user.full_name || user.email || "este usuário"}`}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[#e4cfcd] bg-[#f4ece6] px-4 text-[#7d1f37] transition hover:border-[#7d1f37] hover:bg-[#fcefee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7d1f37]"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-rosado bg-rosado px-4 text-vinho transition hover:border-vinho hover:bg-rosado focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vinho"
                 >
                   {user.invitations} convite(s) <span aria-hidden="true">→</span>
                 </Link>
-                {user.is_admin && <span className="rounded-full bg-[#7d1f37] px-3 py-2 text-white">Admin</span>}
+                {user.is_admin && <span className="rounded-full bg-vinho px-3 py-2 text-white">Admin</span>}
               </div>
             </div>
-            <details className="border-t border-[#eee4de]">
-              <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3 text-sm font-bold text-[#684f55] hover:bg-[#faf6f3] sm:px-6">
+            <details className="border-t border-linha">
+              <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3 text-sm font-bold text-tinta-media hover:bg-papel sm:px-6">
                 Gerenciar cadastro <ChevronDown className="size-4" />
               </summary>
-              <form onSubmit={(event) => saveUser(event, user.id)} className="border-t border-[#eee4de] p-5 sm:p-6">
+              <form onSubmit={(event) => saveUser(event, user.id)} className="border-t border-linha p-5 sm:p-6">
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   <Field label="Nome completo"><input name="fullName" defaultValue={user.full_name} required className="input-admin" /></Field>
                   <Field label="E-mail"><input name="email" type="email" defaultValue={user.email} required className="input-admin" /></Field>
@@ -120,14 +120,14 @@ export function AdminUsersManager({ users, currentAdminId }: { users: AdminUserR
                   <Field label="Cidade"><input name="city" defaultValue={user.city} className="input-admin" /></Field>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  <button disabled={busy === user.id} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#7d1f37] px-4 text-sm font-bold text-white disabled:opacity-50">{busy === user.id ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} Salvar alterações</button>
+                  <button disabled={busy === user.id} className="inline-flex h-10 items-center gap-2 rounded-full bg-vinho px-4 text-sm font-bold text-white disabled:opacity-50">{busy === user.id ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} Salvar alterações</button>
                   {user.id !== currentAdminId && <button type="button" onClick={() => void deleteUser(user)} disabled={busy === user.id} className="inline-flex h-10 items-center gap-2 rounded-full border border-red-200 px-4 text-sm font-bold text-red-700"><Trash2 className="size-4" /> Excluir usuário</button>}
                 </div>
               </form>
             </details>
           </article>
         ))}
-        {users.length === 0 && <p className="rounded-[1.5rem] border border-dashed border-[#e3d6cf] bg-white px-5 py-8 text-center text-sm text-[#806e72]">Nenhuma conta encontrada. Ajuste a busca ou limpe os filtros.</p>}
+        {users.length === 0 && <p className="rounded-[1.5rem] border border-dashed border-linha bg-white px-5 py-8 text-center text-sm text-tinta-suave">Nenhuma conta encontrada. Ajuste a busca ou limpe os filtros.</p>}
       </div>
 
       <style jsx global>{`.input-admin{height:44px;width:100%;border:1px solid #d8c7bd;border-radius:12px;padding:0 12px;background:#fff;outline:none}.input-admin:focus{border-color:#9e6172;box-shadow:0 0 0 2px rgba(158,97,114,.12)}`}</style>
@@ -136,5 +136,5 @@ export function AdminUsersManager({ users, currentAdminId }: { users: AdminUserR
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label className="block text-sm font-bold text-[#594147]">{label}<div className="mt-2">{children}</div></label>;
+  return <label className="block text-sm font-bold text-tinta-media">{label}<div className="mt-2">{children}</div></label>;
 }

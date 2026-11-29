@@ -43,9 +43,9 @@ export default async function AdminFinancePage() {
   return (
     <div>
       <div className="mb-6">
-        <p className="text-xs font-bold uppercase tracking-[.18em] text-[#9a7438]">Administração</p>
+        <p className="text-xs font-bold text-ouro">Administração</p>
         <h1 className="mt-2 font-display text-4xl font-bold">Financeiro</h1>
-        <p className="mt-2 text-[#806e72]">Controle preços, cobrança por convites e taxa da plataforma.</p>
+        <p className="mt-2 text-tinta-suave">Controle preços, cobrança por convites e taxa da plataforma.</p>
       </div>
 
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
@@ -60,5 +60,5 @@ export default async function AdminFinancePage() {
 }
 
 function Metric({ label, value }: { label: string; value: string }) {
-  return <div className="rounded-[1.4rem] border border-[#e3d6cf] bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[.12em] text-[#907c81]">{label}</p><p className="mt-2 font-display text-2xl font-bold">{value}</p></div>;
+  return <div className="rounded-[1.4rem] border border-linha bg-white p-5 shadow-sm"><p className="text-xs font-bold text-tinta-suave">{label}</p><p className="mt-2 font-display text-2xl font-bold">{value}</p></div>;
 }

@@ -20,7 +20,7 @@ export function LogoutButton() {
   }
 
   return (
-    <button type="button" onClick={() => void logout()} className="inline-flex h-10 items-center gap-2 rounded-full border border-[#ded0c8] bg-white px-4 text-sm font-bold text-[#684f55]">
+    <button type="button" onClick={() => void logout()} className="inline-flex h-10 items-center gap-2 rounded-full border border-linha-forte bg-white px-4 text-sm font-bold text-tinta-media">
       <LogOut className="size-4" /> Sair
     </button>
   );

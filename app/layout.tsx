@@ -1,5 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Corben, Onest } from "next/font/google";
 import "./globals.css";
+
+// Corben: títulos (serifa arredondada, com cara de papelaria de festa).
+const corben = Corben({ subsets: ["latin", "latin-ext"], weight: ["400", "700"], variable: "--font-corben", display: "swap" });
+// Onest: textos e interface.
+const onest = Onest({ subsets: ["latin", "latin-ext"], variable: "--font-onest", display: "swap" });
+
+export const viewport: Viewport = {
+  themeColor: "#7a1d36",
+};
 
 const appName = "Convidata";
 const shareTitle = "Convidata — Convites digitais para momentos especiais";
@@ -31,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${corben.variable} ${onest.variable}`}>
       <body>{children}</body>
     </html>
   );

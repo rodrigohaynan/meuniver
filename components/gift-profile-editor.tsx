@@ -115,27 +115,27 @@ export function GiftProfileEditor({
   }
 
   return (
-    <details className="mb-6 overflow-hidden rounded-[1.8rem] border border-[#e4d8d0] bg-[#fffdfa] shadow-[0_12px_40px_rgba(83,48,58,.045)]">
+    <details className="mb-6 overflow-hidden rounded-[1.8rem] border border-linha bg-papel-claro shadow-[0_12px_40px_rgba(83,48,58,.045)]">
       <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 sm:px-7">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f5ece7] text-[#7d1f37]">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-rosado text-vinho">
           <Gift className="size-4.5" />
         </span>
         <span className="min-w-0">
-          <span className="block font-display text-xl font-bold text-[#351820]">Tamanhos e preferências para presentes</span>
-          <span className="mt-0.5 block text-sm text-[#806e72]">Ajude os convidados a acertar no presente de {hostName || "quem está comemorando"}.</span>
+          <span className="block font-display text-xl font-bold text-tinta">Tamanhos e preferências para presentes</span>
+          <span className="mt-0.5 block text-sm text-tinta-suave">Ajude os convidados a acertar no presente de {hostName || "quem está comemorando"}.</span>
         </span>
-        <span className={`ml-auto shrink-0 rounded-full px-3 py-1 text-xs font-bold ${status === "Visível no convite" ? "bg-emerald-50 text-emerald-700" : status === "Oculta no convite" ? "bg-[#f5ece7] text-[#7d1f37]" : "bg-[#f3eeea] text-[#806e72]"}`}>
+        <span className={`ml-auto shrink-0 rounded-full px-3 py-1 text-xs font-bold ${status === "Visível no convite" ? "bg-emerald-50 text-emerald-700" : status === "Oculta no convite" ? "bg-rosado text-vinho" : "bg-papel-claro text-tinta-suave"}`}>
           {status}
         </span>
       </summary>
 
-      <div className="border-t border-[#eee4de] px-5 py-5 sm:px-7">
-        <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-[#e7dcd5] bg-white px-4 py-3">
+      <div className="border-t border-linha px-5 py-5 sm:px-7">
+        <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-linha bg-white px-4 py-3">
           <span className="flex items-center gap-3">
-            {enabled ? <Eye className="size-4.5 text-emerald-700" /> : <EyeOff className="size-4.5 text-[#7d1f37]" />}
+            {enabled ? <Eye className="size-4.5 text-emerald-700" /> : <EyeOff className="size-4.5 text-vinho" />}
             <span>
-              <span className="block text-sm font-bold text-[#351820]">Mostrar esta seção no convite</span>
-              <span className="block text-xs text-[#806e72]">Desative para esconder dos convidados sem apagar as informações.</span>
+              <span className="block text-sm font-bold text-tinta">Mostrar esta seção no convite</span>
+              <span className="block text-xs text-tinta-suave">Desative para esconder dos convidados sem apagar as informações.</span>
             </span>
           </span>
           <input
@@ -144,44 +144,44 @@ export function GiftProfileEditor({
             checked={enabled}
             disabled={saving}
             onChange={(event) => void save(event.target.checked)}
-            className="size-5 shrink-0 accent-[#7d1f37]"
+            className="size-5 shrink-0 accent-vinho"
             aria-label="Mostrar a seção de tamanhos e preferências no convite"
           />
         </label>
 
-        <label className="mt-4 block text-sm font-bold text-[#351820]">
+        <label className="mt-4 block text-sm font-bold text-tinta">
           Título da seção
           <input
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             maxLength={90}
             placeholder={defaultTitle}
-            className="mt-2 h-10 w-full rounded-xl border border-[#d8c7bd] px-3 text-sm font-normal outline-none focus:border-[#9e6172]"
+            className="mt-2 h-10 w-full rounded-xl border border-linha-forte px-3 text-sm font-normal outline-none focus:border-vinho-claro"
           />
-          <span className="mt-1 block text-xs font-normal text-[#806e72]">Deixe em branco para usar o título padrão.</span>
+          <span className="mt-1 block text-xs font-normal text-tinta-suave">Deixe em branco para usar o título padrão.</span>
         </label>
 
-        <p className="mt-4 text-sm leading-6 text-[#806e72]">
+        <p className="mt-4 text-sm leading-6 text-tinta-suave">
           Cadastre somente informações úteis. Você pode usar os exemplos abaixo ou criar qualquer outro campo, como numeração de roupa, tamanho de capacete, pulseira, preferências, restrições ou medidas.
         </p>
 
         <div className="mt-4 space-y-3">
           {items.map((item, index) => (
-            <div key={`${index}-${item.label}`} className="grid gap-2 rounded-2xl border border-[#e7dcd5] bg-white p-3 sm:grid-cols-[minmax(150px,.7fr)_minmax(220px,1.3fr)_auto] sm:items-center">
+            <div key={`${index}-${item.label}`} className="grid gap-2 rounded-2xl border border-linha bg-white p-3 sm:grid-cols-[minmax(150px,.7fr)_minmax(220px,1.3fr)_auto] sm:items-center">
               <input
                 value={item.label}
                 onChange={(event) => updateItem(index, { label: event.target.value })}
                 maxLength={60}
                 placeholder="Informação"
                 list="gift-profile-labels"
-                className="h-10 rounded-xl border border-[#d8c7bd] px-3 text-sm outline-none focus:border-[#9e6172]"
+                className="h-10 rounded-xl border border-linha-forte px-3 text-sm outline-none focus:border-vinho-claro"
               />
               <input
                 value={item.value}
                 onChange={(event) => updateItem(index, { value: event.target.value })}
                 maxLength={220}
                 placeholder="Ex.: 20/21, tamanho M, aro 18..."
-                className="h-10 rounded-xl border border-[#d8c7bd] px-3 text-sm outline-none focus:border-[#9e6172]"
+                className="h-10 rounded-xl border border-linha-forte px-3 text-sm outline-none focus:border-vinho-claro"
               />
               <button type="button" onClick={() => removeItem(index)} className="inline-flex size-10 items-center justify-center rounded-full text-red-700 hover:bg-red-50" aria-label="Remover informação">
                 <Trash2 className="size-4" />
@@ -190,7 +190,7 @@ export function GiftProfileEditor({
           ))}
 
           {items.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-[#d8c7bd] px-5 py-7 text-center text-sm text-[#806e72]">
+            <div className="rounded-2xl border border-dashed border-linha-forte px-5 py-7 text-center text-sm text-tinta-suave">
               Nenhuma informação cadastrada ainda.
             </div>
           )}
@@ -201,7 +201,7 @@ export function GiftProfileEditor({
         </datalist>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <button type="button" onClick={addItem} disabled={items.length >= 20} className="inline-flex h-10 items-center gap-2 rounded-full border border-[#d8c7bd] bg-white px-4 text-sm font-bold text-[#684f55] disabled:opacity-50">
+          <button type="button" onClick={addItem} disabled={items.length >= 20} className="inline-flex h-10 items-center gap-2 rounded-full border border-linha-forte bg-white px-4 text-sm font-bold text-tinta-media disabled:opacity-50">
             <Plus className="size-4" /> Adicionar informação
           </button>
           {items.length > 0 && (
@@ -209,7 +209,7 @@ export function GiftProfileEditor({
               <Trash2 className="size-4" /> Apagar tudo
             </button>
           )}
-          <button type="button" onClick={() => void save()} disabled={saving} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#7d1f37] px-5 text-sm font-bold text-white disabled:opacity-50">
+          <button type="button" onClick={() => void save()} disabled={saving} className="inline-flex h-10 items-center gap-2 rounded-full bg-vinho px-5 text-sm font-bold text-white disabled:opacity-50">
             {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
             Salvar informações
           </button>
