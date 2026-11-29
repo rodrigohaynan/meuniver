@@ -6,7 +6,8 @@ import { getTheme } from "@/lib/themes";
 
 type Sample = {
   theme: string;
-  emoji: string;
+  /** Foto ilustrativa gerada por IA (pessoas fictícias). */
+  photo: string;
   kind: string;
   title: string;
   date: string;
@@ -15,9 +16,9 @@ type Sample = {
 };
 
 const SAMPLES: Sample[] = [
-  { theme: "kids-confetti", emoji: "🎉", kind: "Aniversário", title: "Sofia faz 6 anos", date: "Sáb., 14 de março · 16h", place: "Buffet Pula Pula", turn: "-7deg" },
-  { theme: "sage", emoji: "💍", kind: "Casamento", title: "Ana e Pedro", date: "Sáb., 9 de maio · 17h", place: "Chácara Recanto", turn: "1.5deg" },
-  { theme: "wine-rose", emoji: "🍼", kind: "Mêsversário", title: "Théo, 6 meses", date: "Dom., 22 de março · 15h", place: "Casa da vovó", turn: "8deg" },
+  { theme: "kids-confetti", photo: "/exemplos/aniversario.webp", kind: "Aniversário", title: "Sofia faz 6 anos", date: "Sáb., 14 de março · 16h", place: "Buffet Pula Pula", turn: "-7deg" },
+  { theme: "sage", photo: "/exemplos/casamento.webp", kind: "Casamento", title: "Ana e Pedro", date: "Sáb., 9 de maio · 17h", place: "Chácara Recanto", turn: "1.5deg" },
+  { theme: "wine-rose", photo: "/exemplos/mesversario.webp", kind: "Mêsversário", title: "Théo, 6 meses", date: "Dom., 22 de março · 15h", place: "Casa da vovó", turn: "8deg" },
 ];
 
 function SampleCard({ sample, className = "" }: { sample: Sample; className?: string }) {
@@ -28,9 +29,16 @@ function SampleCard({ sample, className = "" }: { sample: Sample; className?: st
       style={{ background: colors.panel, borderColor: colors.border, color: colors.text, ["--giro" as string]: sample.turn }}
       aria-hidden="true"
     >
-      <div className="grid aspect-[5/3] place-items-center rounded-[1rem] text-5xl" style={{ background: colors.accentSoft }}>
-        {sample.emoji}
-      </div>
+      <img
+        src={sample.photo}
+        alt=""
+        width={480}
+        height={288}
+        loading="eager"
+        decoding="async"
+        className="aspect-[5/3] w-full rounded-[1rem] object-cover"
+        style={{ background: colors.accentSoft }}
+      />
       <div className="px-2 pb-3 pt-3.5 text-center">
         <p className="text-[11px] font-semibold" style={{ color: colors.muted }}>
           {sample.kind}
