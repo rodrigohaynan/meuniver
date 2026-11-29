@@ -1,0 +1,60 @@
+name: Capturas de tela
+
+# Gera capturas das páginas públicas para revisão visual.
+# Em PRs, usa o Deploy Preview do Netlify; em push nesta branch de trabalho, usa produção.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [melhorias/redesign]
+
+permissions:
+  contents: read
+  statuses: read
+
+jobs:
+  capturas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Definir endereço
+        id: alvo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$PR" ]; then
+            echo "url=https://convidata.com.br" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          # Aguarda o Deploy Preview deste commit ficar pronto (até ~12 min).
+          for i in $(seq 1 72); do
+            STATE=$(gh api "repos/${{ github.repository }}/commits/$SHA/statuses" \
+              --jq '[.[] | select(.context|test("deploy-preview"))][0].state' 2>/dev/null || true)
+            if [ "$STATE" = "success" ]; then break; fi
+            if [ "$STATE" = "failure" ] || [ "$STATE" = "error" ]; then echo "Deploy Preview falhou"; exit 1; fi
+            sleep 10
+          done
+          echo "url=https://deploy-preview-$PR--convidata.netlify.app" >> "$GITHUB_OUTPUT"
+
+      - name: Instalar navegador
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
+          npx --prefix /tmp/pw playwright install --with-deps chromium
+
+      - name: Capturar
+        env:
+          BASE_URL: ${{ steps.alvo.outputs.url }}
+          NODE_PATH: /tmp/pw/node_modules
+        run: cp .github/scripts/capturas.mjs /tmp/pw/ && node /tmp/pw/capturas.mjs && mv /tmp/pw/capturas ./capturas
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: capturas/
+          retention-days: 7
