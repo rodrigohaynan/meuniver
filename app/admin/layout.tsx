@@ -17,7 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link href="/admin" className="flex items-center">
               <BrandMark compact />
             </Link>
-            <span className="hidden rounded-full bg-vinho px-3 py-1 text-xs font-bold uppercase tracking-[.14em] text-white sm:inline">Admin</span>
+            <span className="hidden rounded-full bg-vinho px-3 py-1 text-xs font-bold text-white sm:inline">Admin</span>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
             <Link href="/painel" className="rounded-full border border-linha-forte bg-white px-4 py-2 text-sm font-bold text-tinta-media"><span className="sm:hidden">Meu painel</span><span className="hidden sm:inline">Painel do usuário</span></Link>

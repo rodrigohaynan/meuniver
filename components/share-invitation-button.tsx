@@ -131,7 +131,7 @@ function ShareDialog({ invitation, onClose }: { invitation: ShareableInvitation;
       <div className="max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[1.8rem] bg-white p-5 text-tinta shadow-2xl sm:rounded-[1.8rem] sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.14em] text-folha">Compartilhar convite</p>
+            <p className="text-xs font-bold text-folha">Compartilhar convite</p>
             <h3 id="share-title" className="mt-1 font-display text-2xl font-bold">Enviar no WhatsApp</h3>
           </div>
           <button type="button" onClick={onClose} className="grid size-9 shrink-0 place-items-center rounded-full bg-rosado text-tinta-suave" aria-label="Fechar">

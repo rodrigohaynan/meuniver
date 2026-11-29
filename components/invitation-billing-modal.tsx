@@ -146,7 +146,7 @@ export function InvitationBillingModal({
           </div>
         ) : !payment ? (
           <form onSubmit={generatePix}>
-            <p className="text-xs font-bold uppercase tracking-[.14em] text-ouro">Seu convite está pronto</p>
+            <p className="text-xs font-bold text-ouro">Seu convite está pronto</p>
             <h3 id="billing-title" className="mt-2 font-display text-2xl font-bold">Publique por {formatBRL(amount)}</h3>
             <p className="mt-2 text-sm leading-6 text-tinta-suave">
               Pagamento único por PIX. Assim que for confirmado, o convite é publicado e o link fica pronto para compartilhar.

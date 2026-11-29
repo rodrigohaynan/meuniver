@@ -55,7 +55,7 @@ export default async function AdminDashboardPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[.18em] text-ouro">Administração</p>
+          <p className="text-xs font-bold text-ouro">Administração</p>
           <h1 className="mt-2 font-display text-4xl font-bold">Visão geral</h1>
           <p className="mt-2 text-tinta-suave">Acompanhe operação, usuários, convites, presentes e receita do Convidata.</p>
         </div>
@@ -117,5 +117,5 @@ export default async function AdminDashboardPage() {
 }
 
 function Metric({ label, value }: { label: string; value: string }) {
-  return <div className="rounded-2xl bg-papel p-4"><p className="text-xs font-bold uppercase tracking-[.12em] text-tinta-suave">{label}</p><p className="mt-2 text-xl font-bold text-tinta">{value}</p></div>;
+  return <div className="rounded-2xl bg-papel p-4"><p className="text-xs font-bold text-tinta-suave">{label}</p><p className="mt-2 text-xl font-bold text-tinta">{value}</p></div>;
 }

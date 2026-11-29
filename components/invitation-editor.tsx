@@ -788,7 +788,7 @@ export function InvitationEditor({
       <section className="overflow-hidden rounded-[2rem] border border-linha bg-papel-claro shadow-[0_14px_45px_rgba(83,48,58,.06)]">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-linha px-5 py-4 sm:px-7">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[.14em] text-ouro">Prévia do convite</p>
+            <p className="text-xs font-bold text-ouro">Prévia do convite</p>
             <p className="mt-1 text-sm font-semibold text-tinta-suave">Edite abaixo e acompanhe o resultado sem um painel pesado.</p>
           </div>
           <div className="flex max-w-full flex-wrap items-center gap-2">
@@ -1516,7 +1516,7 @@ function Toggle({ label, checked, onChange }: { label: string; checked: boolean;
 }
 
 function Stat({ label, value }: { label: string; value: number }) {
-  return <div className="rounded-2xl bg-papel p-4"><p className="text-xs font-bold uppercase tracking-[.1em] text-tinta-suave">{label}</p><p className="mt-2 font-display text-3xl font-bold">{value}</p></div>;
+  return <div className="rounded-2xl bg-papel p-4"><p className="text-xs font-bold text-tinta-suave">{label}</p><p className="mt-2 font-display text-3xl font-bold">{value}</p></div>;
 }
 
 function safeExtension(contentType: string, filename: string) {

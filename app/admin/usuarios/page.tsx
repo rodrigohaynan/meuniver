@@ -64,7 +64,7 @@ export default async function AdminUsersPage({
   return (
     <div>
       <div className="mb-6">
-        <p className="text-xs font-bold uppercase tracking-[.18em] text-ouro">Administração</p>
+        <p className="text-xs font-bold text-ouro">Administração</p>
         <h1 className="mt-2 font-display text-4xl font-bold">Usuários</h1>
         <p className="mt-2 text-tinta-suave">Encontre contas, consulte os convites de cada usuário e gerencie cadastros.</p>
       </div>

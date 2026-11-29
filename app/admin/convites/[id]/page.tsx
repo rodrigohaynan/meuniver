@@ -13,7 +13,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
 function Field({ label, value }: { label: string; value: string | number | null | undefined }) {
   return (
     <div className="rounded-xl bg-papel p-4">
-      <dt className="text-xs font-bold uppercase tracking-[.08em] text-tinta-suave">{label}</dt>
+      <dt className="text-xs font-bold text-tinta-suave">{label}</dt>
       <dd className="mt-2 whitespace-pre-wrap break-words text-sm font-semibold leading-6 text-tinta">
         {value === null || value === undefined || value === "" ? "Não informado" : String(value)}
       </dd>

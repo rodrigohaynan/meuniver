@@ -343,7 +343,7 @@ export function AccountSettings({ initialProfile }: { initialProfile: AccountPro
         </section>
 
         <section className="rounded-[1.8rem] border border-linha bg-white p-5 sm:p-6">
-          <p className="text-xs font-bold uppercase tracking-[.12em] text-tinta-suave">Informações da conta</p>
+          <p className="text-xs font-bold text-tinta-suave">Informações da conta</p>
           <div className="mt-4 space-y-3 text-sm">
             <div className="flex items-center justify-between gap-4 border-b border-linha pb-3">
               <span className="text-tinta-suave">Conta criada em</span>

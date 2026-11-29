@@ -62,7 +62,7 @@ export default async function AdminInvitationsPage({
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[.18em] text-ouro">Administração</p>
+          <p className="text-xs font-bold text-ouro">Administração</p>
           <h1 className="mt-2 font-display text-3xl font-bold sm:text-4xl">
             {ownerId ? "Convites do usuário" : "Todos os convites"}
           </h1>

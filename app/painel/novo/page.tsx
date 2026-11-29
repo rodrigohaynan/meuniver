@@ -32,8 +32,7 @@ export default async function NewInvitationPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
       <Link href="/painel" className="inline-flex items-center gap-2 text-sm font-bold text-tinta-suave"><ArrowLeft className="size-4" /> Voltar</Link>
-      <p className="mt-8 text-sm font-bold uppercase tracking-[.16em] text-ouro">Novo convite</p>
-      <h1 className="mt-2 font-display text-4xl font-bold text-tinta">Escolha um ponto de partida</h1>
+      <h1 className="mt-6 font-display text-4xl font-bold text-tinta">Novo convite</h1>
       <p className="mt-2 max-w-2xl text-tinta-suave">Você poderá trocar o tema, cores, layout, foto e todos os textos depois.</p>
       <div className="mt-8"><NewInvitationForm billingNotice={billingNotice} billingRequired={willCharge} /></div>
     </div>

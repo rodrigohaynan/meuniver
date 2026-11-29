@@ -1,12 +1,11 @@
 name: Capturas de tela
 
 # Gera capturas das páginas públicas para revisão visual.
-# Em PRs, usa o Deploy Preview do Netlify; em push nesta branch de trabalho, usa produção.
+# Fotografa o Deploy Preview do Netlify de cada PR (celular e computador) e publica
+# as imagens na branch capturas/pr-<número>.
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [melhorias/redesign]
 
 permissions:
   contents: write
